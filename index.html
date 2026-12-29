@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-+73fccIxFBT/HUIK65rXPfIZuqogV0zchbrpVOfKvO4=' 'sha256-XhF6DxsVlH1H8RJKN3P0yJEyHGS5xSyVkuBn7dJXS8o=' 'sha256-fplApb5O6xw8NOOGfY5D5tnWQURNjCegyzIpD6yLt1E=' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://relay.primal.net wss://relay.snort.social wss://relay.nostr.net wss://nostr.data.haus wss://nostr-pub.wellorder.net wss://nostr.sathoarder.com wss://relay.ditto.pub wss://bucket.coracle.social;base-uri 'none';form-action 'none'">
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-+73fccIxFBT/HUIK65rXPfIZuqogV0zchbrpVOfKvO4=' 'sha256-XhF6DxsVlH1H8RJKN3P0yJEyHGS5xSyVkuBn7dJXS8o=' 'sha256-E0MGZW+WxvmQ0SERX8GukbKypSR1E9iTJmu2B0l7VeA=' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://relay.primal.net wss://relay.snort.social wss://relay.nostr.net wss://nostr.data.haus wss://nostr-pub.wellorder.net wss://nostr.sathoarder.com wss://relay.ditto.pub wss://bucket.coracle.social;base-uri 'none';form-action 'none'">
 <meta name="robots" content="noindex"><meta name="description" content="Punktezähler für das Würfelspiel 10000">
 <meta name="apple-mobile-web-app-title" content="Zehntausitti"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -138,7 +138,7 @@ dialog{width:min(560px,calc(100vw - 16px));max-width:none;max-height:92vh;margin
 .regel{padding:12px 0;border-bottom:1px solid var(--line)}.regel:last-of-type{border:0}.regel b{display:block;font:400 17px/1.35 Tilt,Figtree,sans-serif;color:var(--ink)}.regel p{margin:0 0 8px;font-size:14px;line-height:1.35;color:var(--dim)}.regel .seg button{padding:6px 10px;font-size:15px}
 .tab{width:100%;border-collapse:collapse}.tab td{padding:7px 0;border-bottom:1px solid var(--line)}.tab tr:last-child td{border:0}.tab td+td{text-align:right}
 .dran{grid-template-columns:38px minmax(0,1fr) auto;padding:18px;gap:8px 12px}.dran .ic{width:38px;height:61px}.dran b{font-size:24px}.dran .num{font-size:clamp(32px,10.5vw,46px)}
-.zugz{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:4px}.dran .zugz .num{font-size:34px;color:#ffeaf5;text-shadow:0 0 16px var(--pink),0 0 5px var(--pink)}.dran .zugz .null{color:var(--dim);text-shadow:none}
+.zugz>.dim{flex:1 1 0;min-width:0}.zugz>.num{flex:none}.zugz{grid-column:1/-1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:4px}.dran .zugz .num{font-size:34px;color:#ffeaf5;text-shadow:0 0 16px var(--pink),0 0 5px var(--pink)}.dran .zugz .null{color:var(--dim);text-shadow:none}
 .feld{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:7px}
 .feld>*{aspect-ratio:1;padding:0;border-radius:10px;background:var(--mulde);box-shadow:inset 0 0 0 1.5px var(--aus);transition:transform .15s,box-shadow .15s}
 .feld .an{transform:translateY(-4px);box-shadow:0 0 0 3px var(--pink-hell),0 0 18px 3px #ff3d9ab3}.feld .tot{opacity:.38}
@@ -182,7 +182,10 @@ dialog.oben{margin:max(8px,env(safe-area-inset-top,0px)) auto auto}#kw{width:100
 .warte{font:400 20px/1.3 Tilt,Figtree,sans-serif;color:var(--cyan-hell);animation:warte 1.8s ease-in-out infinite}@keyframes warte{50%{opacity:.45}}.zeile b small{display:block;font:500 12px/1.2 Figtree,sans-serif;color:var(--dim)}.nurschau .feld button{pointer-events:none}
 /* Würfel auf der Neonscheibe schweben */
 .schweb{animation:schweb 5s ease-in-out infinite}@keyframes schweb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.wechsel{position:absolute;pointer-events:none;z-index:1}
+.wechsel{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none;z-index:1}.wechsel canvas{position:absolute;top:0}
+#sm{overflow-x:clip} /* hereinfliegende Würfel */
+/* Handy im Querformat: Spieler links, Eingabe rechts daneben */
+@media(orientation:landscape) and (max-height:540px) and (min-width:540px){#spiel .bar>div{max-width:none}#spiel .bar{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}#spiel main{max-width:none;margin:0;width:50%;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:4px;padding-bottom:16px!important}.pad{left:50%;padding-left:4px;padding-right:max(8px,env(safe-area-inset-right,0px))}.pad>div{max-width:none;padding:8px}.pad .tasten{margin-top:6px}.pad .seg button{min-height:40px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
@@ -407,8 +410,8 @@ function male(ctx,d,t,von,nach){c=ctx;A=von;B=nach;const f=c.canvas.width/LW;c.s
 let lauf=0,L=null,WS=rd('uebergang','');
 function aus(){lauf++;L?.remove();L=null;$('buehne').style.visibility=''}
 function wechsel(nach){aus();if(RM.matches||!bereit())return;WS=nextW(DEF.map(d=>d.n),WS);const d=DEF.find(d=>d.n===WS);wr('uebergang',WS);
- const V=$('buehne'),b=V.getBoundingClientRect(),f=b.width/400,me=lauf,q=Math.min(2,devicePixelRatio||1)*f,von=nach==='k'?'s':'k';L=document.createElement('canvas');L.className='wechsel';L.setAttribute('aria-hidden','true');L.width=Math.round(LW*q);L.height=Math.round(LH*q);
- L.style.cssText=`left:${b.left+scrollX-LX*f}px;top:${b.top+scrollY-(LY+V.viewBox.baseVal.y)*f}px;width:${LW*f}px;height:${LH*f}px`;document.body.append(L);const g=L.getContext('2d');male(g,d,0,von,nach);V.style.visibility='hidden';let t0;
+ const V=$('buehne'),b=V.getBoundingClientRect(),f=b.width/400,me=lauf,q=Math.min(2,devicePixelRatio||1)*f,von=nach==='k'?'s':'k';const K=document.createElement('canvas');K.width=Math.round(LW*q);K.height=Math.round(LH*q);L=document.createElement('div');L.className='wechsel';L.setAttribute('aria-hidden','true');L.append(K);
+ L.style.cssText=`top:${b.top+scrollY-(LY+V.viewBox.baseVal.y)*f}px;height:${LH*f}px`;K.style.cssText=`left:${b.left-LX*f}px;width:${LW*f}px;height:${LH*f}px`;document.body.append(L);const g=K.getContext('2d');male(g,d,0,von,nach);V.style.visibility='hidden';let t0;
  const go=n=>{if(me!==lauf)return;if(S.scr!=='start')return aus();t0??=n;const t=Math.max(0,(n-t0)/d.T);if(t>=1)return aus();male(g,d,t,von,nach);requestAnimationFrame(go)};requestAnimationFrame(go)}
 return{wechsel,aus,vorbereiten,male,DEF,bereit}})();
 addEventListener('resize',()=>UE.aus());
@@ -430,13 +433,15 @@ $('ton').onclick=()=>{TON=TON?0:1;wr('ton',TON);tonKnopf();snd('plop')};
 const fmt=v=>v.toLocaleString('de-DE'),plus=v=>(v<0?'−':'+')+fmt(Math.abs(v));
 const zugNeu=()=>({k:[],w:[],a:[],r:null,h:[]}); /* k Punktetasten, w herausgelegte Würfe, a aktueller Wurf (echte Würfel), r Wurf der App, h davon ausgewählt */
 const neu=()=>({scr:'start',art:'zaehlen',eing:'punkte',P:[{name:'',col:'galaxie'},{name:'',col:'zucker'}],R:{...STD},G:null,N:null,on:{name:'',col:'galaxie'},f:1});
-const alt=window.claude?.hot?.data?.S||rd('state',null);let S=Object.assign(neu(),alt,{f:1});S.R={...STD,...S.R};for(const p of[...S.P,S.on,...(S.G?.P||[]),...(S.N?.lob?.P||[])])p.col=farbe(p.col).id;
+const heil=a=>{if(!a||typeof a!=='object')return null;const ok=(P,n)=>Array.isArray(P)&&P.length>=n&&P.every(p=>typeof p?.name==='string'),G=a.G; /* unlesbare Teile weglassen, damit die App immer startet */
+ if(!ok(a.P,2))delete a.P;if(typeof a.on?.name!=='string')delete a.on;if(G&&!(ok(G.P,2)&&Array.isArray(G.Z)&&G.R&&['k','w','a','h'].every(k=>Array.isArray(G.T?.[k]))))a.G=null;if(a.N?.lob&&!ok(a.N.lob.P,1)||a.N?.phase==='lobby'&&!a.N.lob)a.N=null;return a};
+const alt=heil(window.claude?.hot?.data?.S||rd('state',null));let S=Object.assign(neu(),alt,{f:1});S.R={...STD,...S.R};for(const p of[...S.P,S.on,...(S.G?.P||[]),...(S.N?.lob?.P||[])])p.col=farbe(p.col).id;
 /* einmalig: wer die Startfarben nie geändert hat, bekommt die neuen */
 if(alt&&!alt.f){if(S.P.length===2&&S.P.every(p=>!p.name.trim())&&S.P[0].col==='pink'&&['weiss','cyan'].includes(S.P[1].col)){S.P[0].col='galaxie';S.P[1].col='zucker'}if(!S.on.name&&S.on.col==='pink')S.on.col='galaxie'}
 const spielId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(S.G&&!S.G.id)S.G.id=spielId();
 /* Verlauf: nur beendete Spiele, höchstens MAXS, gespeichert in Kurzform (Zug als Zahl: Punkte, 0 = nichts, -1 = nichts im ersten Wurf). Wird ein Ende zurückgenommen oder korrigiert, zieht der Verlauf nach */
 const MAXS=3000,kurz=g=>({...g,Z:g.Z.map(e=>e.x?(e.l?-1:0):e.p)}),lang=g=>({...g,Z:g.Z.map(e=>typeof e!=='number'?e:e>0?{p:e}:{x:1,l:e?1:0})});
-let A=rd('archiv',[]),VT='spiele',voll=false,mehr=50;A=Array.isArray(A)?A.map(lang):[];
+let A=rd('archiv',[]),VT='spiele',voll=false,mehr=50;A=Array.isArray(A)?A.filter(g=>Array.isArray(g?.Z)&&Array.isArray(g.P)&&g.R).map(lang):[];
 const sichereA=()=>{try{localStorage.setItem(KEY+'archiv',JSON.stringify(A.map(kurz)));voll=false}catch{voll=true}return!voll};
 function archiv(){const G=S.G;if(!G)return;const i=A.findIndex(a=>a.id===G.id),e=jetzt().ende;if(!e&&i<0)return;
  if(!e)A.splice(i,1);else{const n={id:G.id,t:i<0?Date.now():A[i].t,art:G.art,R:G.R,Z:[...G.Z],P:G.P.map((p,j)=>({name:nm(p,j),col:p.col,...(p.o||!p.name.trim()?{o:1}:{})}))};if(i<0)A.unshift(n);else A[i]=n;A=A.slice(0,MAXS)}sichereA()}
@@ -483,7 +488,7 @@ function lage(){const G=S.G,R=G.R,ok=darf(),li=!ok&&LIVE&&LIVE.id===G.id&&LIVE.n
  let a=app?T.h.map(i=>T.r[i]):T.a,w=pt?null:wert(a,R),z=w?zug([...T.w,a],R):vor,p=pt?T.k.reduce((x,y)=>x+y,0):z.p;
  const tot=app&&T.r&&!zaehlende(T.r,R).length,fertig=pt?p>0:!!w,sp=fertig?sperre(p,st.drin[st.dran],!pt&&z.offen,!pt&&z.voll,R):'';
  return{ok,G,R,T,st,app,pt,vor,a,w,z,p,tot,fertig,sp}}
-let rollt=false;
+let rollt=false,ruhe=0; /* ruhe: bis dahin zählt kein Tippen, damit ein Doppeltipp nicht gleich den nächsten Zug auslöst */
 function spiel(){const L=lage(),{ok,G,R,T,st,app,pt,vor,a,w,z,p,tot,fertig,sp}=L,n=st.dran,P=G.P[n];tonKnopf();
  $('titel').textContent=st.letzte?'Letzte Runde':'Runde '+st.runde;$('unter').textContent=st.letzte?`${fmt(st.max)} sind zu schlagen`:G.on?`bis ${fmt(R.ziel)}, ${G.P.filter(p=>da(p.pid)).length} von ${G.P.length} verbunden`:`bis ${fmt(R.ziel)}, ${R.n} Würfel`;
  $('undo').hidden=app||G.on&&!!G.Z.length&&!meinZug(G.Z.length-1);$('undo').disabled=!G.Z.length;$('undo').style.opacity=G.Z.length?1:.4;
@@ -515,10 +520,10 @@ function spiel(){const L=lage(),{ok,G,R,T,st,app,pt,vor,a,w,z,p,tot,fertig,sp}=L
  $('sm').style.paddingBottom=$('pad').offsetHeight+16+'px';rollt=false;save();if(G.on)sendeLive()}
 let letzterDran=-1,blitzZ=0;
 function blitz(name,text,gut){const b=$('blitz');b.hidden=true;b.className=gut?'gut':'aus';b.innerHTML=`<div>${esc(name)}</div><div class="num">${text}</div>`;void b.offsetWidth;b.hidden=false;clearTimeout(blitzZ);blitzZ=setTimeout(()=>b.hidden=true,1150)}
-function buchen(e){const G=S.G,vor=jetzt(),n=vor.dran;G.Z.push(e);G.T=zugNeu();VERTR='';if(G.on)geaendert();const st=jetzt(),d=e.x?(e.l?G.R.leer:0):e.p;
+function buchen(e){if(!darf()||jetzt().ende)return;ruhe=Date.now()+500;const G=S.G,vor=jetzt(),n=vor.dran;G.Z.push(e);G.T=zugNeu();VERTR='';if(G.on)geaendert();const st=jetzt(),d=e.x?(e.l?G.R.leer:0):e.p;
  if(st.ende){$('blitz').hidden=true;snd('sieg');return show('ende')}snd(e.x&&d<=0?'nix':'runde');blitz(nm(G.P[n],n),e.x&&!d?'Nichts':plus(d),!e.x||d>0);spiel();scrollTo(0,0)}
-const wurf=()=>{const T=S.G.T,n=zug(T.w,S.G.R).frei,b=new Uint8Array(1),z=()=>{do crypto.getRandomValues(b);while(b[0]>251);return b[0]%6+1};T.r=Array.from({length:n},z);T.h=[];rollt=true;snd('roll');spiel()};
-function tun(k){if(k==='neuverb')return verbinden(S.G.on);if(k==='vertreten'){VERTR=S.G.id+S.G.Z.length;S.G.T=LIVE&&LIVE.n===S.G.Z.length?LIVE.T:zugNeu();return spiel()}if(!darf())return;const L=lage(),{T,R,G}=L;
+const wurf=()=>{const T=S.G.T,n=zug(T.w,S.G.R).frei,b=new Uint8Array(1),z=()=>{do crypto.getRandomValues(b);while(b[0]>251);return b[0]%6+1};T.r=Array.from({length:n},z);T.h=[];rollt=true;ruhe=Date.now()+600;snd('roll');spiel()};
+function tun(k){if(k==='neuverb')return verbinden(S.G.on);if(k==='vertreten'){VERTR=S.G.id+S.G.Z.length;S.G.T=LIVE&&LIVE.n===S.G.Z.length?LIVE.T:zugNeu();return spiel()}if(!darf()||Date.now()<ruhe)return;const L=lage(),{T,R,G}=L;
  if(k==='wurf')return wurf();
  if(k==='sichern'){if(L.fertig&&!L.sp)buchen({p:L.p});return}
  if(k==='weiter'){if(!L.w)return;T.w.push([...L.a]);T.a=[];T.r=null;T.h=[];if(L.app)return wurf();snd('plop');return spiel()}
@@ -564,7 +569,7 @@ $('vT').onclick=e=>{if(e.target.dataset.v){VT=e.target.dataset.v;verlauf()}};
 $('vL').onclick=e=>{if(e.target.closest('[data-m]')){mehr+=100;return verlauf()}const b=e.target.closest('[data-id]'),g=b&&A.find(a=>a.id===b.dataset.id);if(!g)return;const st=stand(g.Z,g.P.length,g.R);
  dialog(`<h2>${wann(g.t)}</h2><p class="small dim">bis ${fmt(g.R.ziel)}, ${g.R.n} Würfel, ${g.art==='wuerfeln'?'in der App gewürfelt':'echte Würfel'}</p>${tabelle(g.P,st)}<button class="btn" data-l="1">Dieses Spiel löschen</button><button class="btn">Schließen</button>`,q=>{$('dlg').close();if(q.dataset.l)frage('Spiel löschen?','Es verschwindet aus Verlauf und Statistik.',[['Löschen',()=>{weg([g.id]);verlauf()}],['Abbrechen']])})};
 /* Ist das gelöschte Spiel noch das letzte offene, wird es ganz geschlossen, sonst käme es wieder in den Verlauf */
-const weg=I=>{if(S.G&&I.includes(S.G.id)){S.G=null;vZ='start';save()}const X=new Set(I);A=A.filter(a=>!X.has(a.id));sichereA()};
+const weg=I=>{if(S.G&&I.includes(S.G.id)){if(S.G.on){trennen();S.N=null}S.G=null;vZ='start';save()}const X=new Set(I);A=A.filter(a=>!X.has(a.id));sichereA()};
 /* ===== Sichern: Datei mit allen Spielen, Wiederherstellen ergänzt nur, was fehlt ===== */
 let DL=null;window.claude?.use?.('downloads').then(d=>DL=d).catch(()=>{});
 const melde=(t,x)=>frage(t,x,[['Schließen']]),heute=()=>{const d=new Date,z=v=>String(v).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
@@ -624,7 +629,7 @@ $('regeln').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=
 $('std').onclick=()=>{S.R={...STD,n:S.R.n,ziel:S.R.ziel};start()};
 $('los').onclick=()=>{const g=()=>beginn(S.P,S.R,S.art);S.G&&S.G.Z.length&&!jetzt().ende?frage('Neues Spiel starten?','Das laufende Spiel wird dabei gelöscht.',[['Neues Spiel starten',g],['Abbrechen']]):g()};
 $('fort').onclick=()=>{if(S.G.on){if(S.N?.code!==S.G.on)S.N={code:S.G.on,host:S.G.P[0].pid,v:1,by:ICH,phase:'spiel',lob:null};verbinden(S.G.on)}show('spiel')};
-$('nochmal').onclick=()=>{const G=S.G,P=[...G.P.slice(1),G.P[0]];if(!G.on)return beginn(P,G.R,G.art);const hier=P.filter(p=>da(p.pid)),fehlt=P.filter(p=>!da(p.pid));if(hier.length<2)return melde('Niemand sonst ist verbunden','Warte kurz oder lade in der Lobby neu ein.');fehlt.length?frage('Nicht alle sind verbunden',`${esc(und(fehlt.map(p=>p.name)))} ${fehlt.length>1?'fehlen':'fehlt'} gerade.`,[['Ohne sie starten'.replace('sie',fehlt.length>1?'sie':esc(fehlt[0].name)),()=>onlineStart(hier,G.R,G.art)],['Abbrechen']]):onlineStart(P,G.R,G.art)};
+$('nochmal').onclick=()=>{const G=S.G,P=[...G.P.slice(1),G.P[0]];if(!G.on)return beginn(P,G.R,G.art);const hier=P.filter(p=>da(p.pid)),fehlt=P.filter(p=>!da(p.pid));if(hier.length<2)return melde('Niemand sonst ist verbunden','Warte kurz oder lade in der Lobby neu ein.');fehlt.length?frage('Nicht alle sind verbunden',`${esc(und(fehlt.map(p=>p.name)))} ${fehlt.length>1?'fehlen':'fehlt'} gerade.`,[['Ohne sie starten'.replace('sie',fehlt.length>1?'sie':esc(fehlt[0].name)),()=>{if(G===S.G&&leiter()===ICH)onlineStart(hier,G.R,G.art)}],['Abbrechen']]):onlineStart(P,G.R,G.art)};
 $('zurLobby').onclick=()=>{const G=S.G;S.N={code:G.on,host:ICH,v:S.N.v,by:ICH,phase:'lobby',lob:{P:G.P.filter(p=>da(p.pid)).map(p=>({pid:p.pid,name:p.name,col:p.col})),R:{...G.R},art:G.art}};geaendert();show('online')};
 $('raus').onclick=()=>S.G.on?frage('Online-Spiel verlassen?','Es bleibt gespeichert. Über „Letztes Spiel fortsetzen“ kommst du zurück.',[['Verlassen',()=>{trennen();show('start')}],['Weiterspielen']]):show('start');$('menue').onclick=()=>{if(S.G.on)trennen();show('start')};
 $('undo').onclick=$('undo2').onclick=zurueck;$('blatt').onclick=$('blatt2').onclick=blatt;
@@ -738,12 +743,12 @@ $('onl').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=b
  if(o==='weg'){const p=N.lob.P[+b.dataset.i];frage(`${esc(p.name)} entfernen?`,'Wer entfernt wird, kommt in diese Lobby nicht mehr rein.',[['Entfernen',()=>{V?.raus.add(p.pid);for(const[k,v]of V?.peers||[])if(v===p.pid)senden({t:'raus'},k);N.lob.P=N.lob.P.filter(x=>x.pid!==p.pid);geaendert();online()}],['Abbrechen']])}};
 $('onS').onclick=()=>{const L=S.N?.lob;if(!L)return;const ok=L.P.filter(p=>da(p.pid)),fehlt=L.P.filter(p=>!da(p.pid)),g=()=>onlineStart(L.P.filter(p=>da(p.pid)),L.R,L.art);if(ok.length<2)return;fehlt.length?frage('Nicht alle sind verbunden',`${esc(und(fehlt.map(p=>p.name)))} ${fehlt.length>1?'fehlen':'fehlt'} gerade.`,[[`Ohne ${fehlt.length>1?'sie':esc(fehlt[0].name)} starten`,g],['Abbrechen']]):g()};
 $('onX').onclick=()=>{const N=S.N;if(!N)return show('start');if(N.phase!=='lobby'){trennen();S.N=null;return show('start')}frage('Lobby verlassen?',N.host===ICH?'Du bist der Host. Die Lobby wird dann für alle geschlossen.':'Mit dem Code kommst du wieder rein.',[['Verlassen',lobbyWeg],['Abbrechen']])};
-$('on').onclick=()=>show('online');
+$('on').onclick=()=>{if(!V)S.N=null;show('online')};
 /* Nach Sperrbildschirm oder Netzwechsel neu verbinden, wenn jemand fehlt */
 let wegSeit=0;const wieder=()=>{const v=V;setTimeout(()=>{if(V&&V===v&&!document.hidden&&(S.N?.phase==='warten'||spieler().some(p=>!da(p.pid))))verbinden(V.code)},2500)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)wegSeit=Date.now();else if(V&&Date.now()-wegSeit>4000)wieder()});addEventListener('online',()=>{if(V)wieder()});
 /* Einladungslink #lobby-CODE */
-function ausLink(){const m=/^#lobby-([a-z0-9]{6})$/i.exec(location.hash);if(!m)return false;const c=codeAus(m[1]);history.replaceState(null,'',location.pathname+location.search);if(S.N?.code===c)return false;if(V||S.N){if(imSpiel()&&!jetzt().ende||S.N?.phase==='lobby')return false;trennen();S.N=null}joinCode=c;return true}
+function ausLink(){const m=/^#lobby-([a-z0-9]{6})$/i.exec(location.hash);if(!m)return false;const c=codeAus(m[1]);history.replaceState(null,'',location.pathname+location.search);if(S.N?.code===c){if(V||S.scr==='online')return false;if(S.G?.on===c&&!jetzt().ende){if(S.scr!=='spiel')setTimeout(()=>$('fort').onclick());return false}S.N=null}if(V||S.N){if(imSpiel()&&!jetzt().ende||S.N?.phase==='lobby')return false;trennen();S.N=null}joinCode=c;return true}
 addEventListener('hashchange',()=>{if(ausLink())show('online')});
 if(!window.claude?.use&&S.N&&(S.scr==='online'||S.G?.on&&(S.scr==='spiel'||S.scr==='ende')))verbinden(S.N.code);else if(S.N&&!S.G?.on)S.N=null;
 show(ausLink()?'online':S.G||S.scr==='online'?S.scr:'start');
