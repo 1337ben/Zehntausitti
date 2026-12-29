@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-+73fccIxFBT/HUIK65rXPfIZuqogV0zchbrpVOfKvO4=' 'sha256-XhF6DxsVlH1H8RJKN3P0yJEyHGS5xSyVkuBn7dJXS8o=' 'sha256-E0MGZW+WxvmQ0SERX8GukbKypSR1E9iTJmu2B0l7VeA=' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://relay.primal.net wss://relay.snort.social wss://relay.nostr.net wss://nostr.data.haus wss://nostr-pub.wellorder.net wss://nostr.sathoarder.com wss://relay.ditto.pub wss://bucket.coracle.social;base-uri 'none';form-action 'none'">
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-+73fccIxFBT/HUIK65rXPfIZuqogV0zchbrpVOfKvO4=' 'sha256-XhF6DxsVlH1H8RJKN3P0yJEyHGS5xSyVkuBn7dJXS8o=' 'sha256-voDUDMpMmvZzAvnh4e8UqFjwMmlWQ0fvSap2NusnWqo=' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://relay.primal.net wss://relay.snort.social wss://relay.nostr.net wss://nostr.data.haus wss://nostr-pub.wellorder.net wss://nostr.sathoarder.com wss://relay.ditto.pub wss://bucket.coracle.social;base-uri 'none';form-action 'none'">
 <meta name="robots" content="noindex"><meta name="description" content="Punktezähler für das Würfelspiel 10000">
 <meta name="apple-mobile-web-app-title" content="Zehntausitti"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -705,10 +705,12 @@ function sendeLive(){if(!V||!imSpiel()||!darf())return;const d={t:'live',id:S.G.
 
 /* ----- Eingang und Lobby ----- */
 let joinCode='';
+/* Code aus einer eingefügten Nachricht holen. Zeilenumbrüche können dabei verloren gehen, deshalb zählen genau 6 Zeichen nach „Code:“ */
+const codeIn=t=>{const m=/code\W{1,4}([a-z0-9]{6})/i.exec(t)||/lobby-([a-z0-9]{6})/i.exec(t),c=m?m[1].toUpperCase():String(t).trim().length<9?codeAus(t):'';return c.length===6&&[...c].every(x=>CZ.includes(x))?c:''};
 const lobRegeln=(R,art)=>{const g=HR.filter(([k])=>R[k]!==STD[k]&&!(k==='paare'&&R.n===5)).map(([k,t,,o])=>`${t}: ${o.find(([v])=>v===R[k])?.[1]}`);return`${art==='wuerfeln'?'Gewürfelt wird in der App':'Echte Würfel, jeder trägt selbst ein'}, ${R.n} Würfel, bis ${fmt(R.ziel)}.${g.length?' Hausregeln: '+g.join(', ')+'.':' Hausregeln: Standard.'}`};
 function online(){const N=S.N,E=$('onl');$('onF').hidden=true;
  if(!N){$('onU').textContent='Jeder am eigenen Handy';E.innerHTML=`<h2>Du</h2><div class="card"><div class="pl" style="grid-template-columns:52px minmax(0,1fr)"><button class="farbe" data-o="farbe" aria-label="Farbe wählen">${figur(S.on.col)}</button><input id="onN" maxlength="16" autocomplete="off" placeholder="Dein Name" aria-label="Dein Name" value="${esc(S.on.name)}"></div></div><p class="fehl" id="onE" role="alert"></p>
-  <h2>Mitspielen</h2><div class="card" style="padding:14px"><input id="onC" class="codein" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Lobby-Code" value="${esc(joinCode)}"><button class="btn" data-o="rein" style="width:100%;margin-top:10px">Lobby beitreten</button></div>
+  <h2>Mitspielen</h2><div class="card" style="padding:14px"><input id="onC" class="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Lobby-Code" value="${esc(joinCode)}">${navigator.clipboard?.readText?'<button class="btn" data-o="holen" style="width:100%;margin-top:10px">Aus Nachricht einfügen</button>':''}<button class="btn" data-o="rein" style="width:100%;margin-top:10px">Lobby beitreten</button></div><p class="small dim" style="margin:8px 6px 0">Du kannst die ganze Einladung kopieren und einfügen, die App findet den Code darin.</p>
   <h2>Selbst einladen</h2><button class="btn" data-o="neu" style="width:100%">Neue Lobby erstellen</button><p class="small dim" style="margin:16px 6px">Die Handys verbinden sich direkt miteinander. Dabei können Mitspieler und die Vermittlungsserver technisch deine IP-Adresse sehen. Spiel also nur mit Leuten, die du kennst. Mehr dazu unter Datenschutz.</p>`;return}
  const alt=Date.now()-(V?.seit||0),rel=V?.net?.relais()||0;
  if(N.phase!=='lobby'){$('onU').textContent='Code '+N.code;const f=V?.fremd;
@@ -723,20 +725,21 @@ function online(){const N=S.N,E=$('onl');$('onF').hidden=true;
 function raumAuf(code,neu){if(window.claude?.use)return melde('Online geht nur auf der Website','Claude sperrt direkte Verbindungen zwischen Handys. Öffne 1337ben.github.io/Zehntausitti im Browser.');
  const los=()=>{joinCode='';S.N=neu?{code,host:ICH,v:1,by:ICH,phase:'lobby',lob:{P:[{pid:ICH,name:S.on.name,col:S.on.col}],R:{...S.R},art:'wuerfeln'}}:{code,host:null,v:0,by:'',phase:'warten'};save();verbinden(code);show('online')};
  S.G&&S.G.on!==code&&S.G.Z.length&&!jetzt().ende?frage('Laufendes Spiel?','Es wird gelöscht, sobald das Online-Spiel startet.',[['Trotzdem weiter',los],['Abbrechen']]):los()}
-const einladung=()=>`https://1337ben.github.io/Zehntausitti/#lobby-${S.N.code}`;
+const einladung=()=>`Spiel mit mir Zehntausitti! Code: ${S.N.code}\n\nKopier diese Nachricht und füg sie in der App unter „Online spielen“ ein.\nNoch keine App? https://1337ben.github.io/Zehntausitti/`;
 function lobbyWeg(){const h=S.N?.phase==='lobby'&&S.N.host===ICH;senden({t:h?'zu':'tschuess'});const n=V;setTimeout(()=>{if(V===n)trennen()},250);S.N=null;show('start')}
 function regelDialog(){const N=S.N;if(N?.phase!=='lobby')return;const R=N.lob.R,sg=(k,o,w)=>`<div class="seg" data-k="${k}">${o.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===w}">${l}</button>`).join('')}</div>`,y=$('dlg').scrollTop,auf=$('dlg').open,tisch=N.lob.art==='zaehlen'||auf&&!!$('echt')?.open;
  dialog(`<h2>Regeln</h2>${sg('n',[[5,'5 Würfel'],[6,'6 Würfel']],R.n)}<div style="height:8px"></div>${sg('ziel',[[5000,'5.000'],[10000,'10.000'],[15000,'15.000']],R.ziel)}${regelHtml(R)}<details id="echt" ${tisch?'open':''}><summary>Sitzt ihr am selben Tisch?</summary><p class="small dim" style="margin:0 0 8px">Dann könnt ihr mit echten Würfeln spielen und jeder trägt seine Punkte selbst ein. Die App kann das nicht prüfen, deshalb wird online sonst in der App gewürfelt.</p>${sg('art',[['wuerfeln','In der App'],['zaehlen','Echte Würfel']],N.lob.art)}</details><button class="btn">Fertig</button>`,b=>{const k=b.parentNode.dataset?.k;if(!k)return $('dlg').close();if(S.N?.phase!=='lobby')return $('dlg').close();const v=b.dataset.v;
   if(k==='art')N.lob.art=v;else{N.lob.R[k]=k==='n'||k==='ziel'?+v:HR.find(h=>h[0]===k)[3].find(([w])=>String(w)===v)[0];S.R={...N.lob.R}}geaendert();online();regelDialog()});if(auf)$('dlg').scrollTop=y}
 function onlineStart(P,R,art){S.G={id:spielId(),P:P.map(p=>({name:p.name,col:p.col,pid:p.pid})),R:{...R},art,Z:[],T:zugNeu(),on:S.N.code};Object.assign(S.N,{phase:'spiel',lob:null});LIVE=null;liveAlt='';VERTR='';letzterDran=-1;geaendert();snd('runde');show('spiel')}
-$('onl').oninput=e=>{if(e.target.id==='onN'){S.on.name=e.target.value;save()}if(e.target.id==='onC')joinCode=e.target.value};
+$('onl').oninput=e=>{if(e.target.id==='onN'){S.on.name=e.target.value;save()}if(e.target.id==='onC'){const i=e.target;if(i.value.length>8)i.value=codeIn(i.value)||i.value.slice(0,8);joinCode=i.value;$('onE').textContent=''}};
 $('onl').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='onC')$('onl').querySelector('[data-o=rein]').click()};
 $('onl').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=b.dataset.o,N=S.N;
  if(o==='farbe')return dialog(`<h2>Farbe wählen</h2><div class="farben">${CO.map(c=>`<button data-f="${c.id}"><div class="ic">${figur(c.id)}</div>${c.n}</button>`).join('')}</div><button class="btn">Schließen</button>`,q=>{if(q.dataset.f)S.on.col=q.dataset.f;$('dlg').close();save();online()});
  if(o==='rein'||o==='neu'){S.on.name=pName(S.on.name);if(!S.on.name){$('onE').textContent='Trag erst deinen Namen ein';$('onN').focus();return}if(o==='neu')return raumAuf(zufall(6,CZ),true);const c=codeAus(joinCode);if(c.length<6||[...c].some(x=>!CZ.includes(x))){$('onE').textContent='Der Code hat 6 Zeichen, ohne 0, 1, I, L und O';$('onE').scrollIntoView({block:'center'});return}return raumAuf(c,false)}
+ if(o==='holen')return void navigator.clipboard.readText().then(t=>{const c=codeIn(t);if(!$('onC'))return;if(c){joinCode=$('onC').value=c;$('onE').textContent='';snd('plop')}else melde('Kein Code gefunden','Kopiere zuerst die Einladung mit dem Code.')}).catch(()=>melde('Einfügen nicht erlaubt','Halte das Code-Feld gedrückt und wähle „Einfügen“.'));
  if(o==='verbinde')return verbinden(N.code);
  if(o==='platz')return senden({t:'platz',i:+b.dataset.i});
- if(o==='einladen'){const text=`Spiel mit mir Zehntausitti! Code: ${N.code}`,url=einladung();if(navigator.share)navigator.share({text,url}).catch(()=>{});else navigator.clipboard?.writeText(text+' '+url).then(()=>{b.textContent='Kopiert'}).catch(()=>melde('Einladung',esc(url)));return}
+ if(o==='einladen'){const text=einladung();if(navigator.share)navigator.share({text}).catch(()=>{});else navigator.clipboard?.writeText(text).then(()=>{b.textContent='Kopiert'}).catch(()=>melde('Einladung',esc(text).replace(/&#10;|\n/g,'<br>')));return}
  if(N?.host!==ICH||N.phase!=='lobby')return;
  if(o==='regeln')return regelDialog();
  if(o==='misch'){const P=N.lob.P;for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}snd('roll');geaendert();return online()}
@@ -747,9 +750,6 @@ $('on').onclick=()=>{if(!V)S.N=null;show('online')};
 /* Nach Sperrbildschirm oder Netzwechsel neu verbinden, wenn jemand fehlt */
 let wegSeit=0;const wieder=()=>{const v=V;setTimeout(()=>{if(V&&V===v&&!document.hidden&&(S.N?.phase==='warten'||spieler().some(p=>!da(p.pid))))verbinden(V.code)},2500)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)wegSeit=Date.now();else if(V&&Date.now()-wegSeit>4000)wieder()});addEventListener('online',()=>{if(V)wieder()});
-/* Einladungslink #lobby-CODE */
-function ausLink(){const m=/^#lobby-([a-z0-9]{6})$/i.exec(location.hash);if(!m)return false;const c=codeAus(m[1]);history.replaceState(null,'',location.pathname+location.search);if(S.N?.code===c){if(V||S.scr==='online')return false;if(S.G?.on===c&&!jetzt().ende){if(S.scr!=='spiel')setTimeout(()=>$('fort').onclick());return false}S.N=null}if(V||S.N){if(imSpiel()&&!jetzt().ende||S.N?.phase==='lobby')return false;trennen();S.N=null}joinCode=c;return true}
-addEventListener('hashchange',()=>{if(ausLink())show('online')});
 if(!window.claude?.use&&S.N&&(S.scr==='online'||S.G?.on&&(S.scr==='spiel'||S.scr==='ende')))verbinden(S.N.code);else if(S.N&&!S.G?.on)S.N=null;
-show(ausLink()?'online':S.G||S.scr==='online'?S.scr:'start');
+show(S.G||S.scr==='online'?S.scr:'start');
 </script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
