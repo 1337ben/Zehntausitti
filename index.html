@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-+73fccIxFBT/HUIK65rXPfIZuqogV0zchbrpVOfKvO4=' 'sha256-XhF6DxsVlH1H8RJKN3P0yJEyHGS5xSyVkuBn7dJXS8o=' 'sha256-voDUDMpMmvZzAvnh4e8UqFjwMmlWQ0fvSap2NusnWqo=' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://relay.primal.net wss://relay.snort.social wss://relay.nostr.net wss://nostr.data.haus wss://nostr-pub.wellorder.net wss://nostr.sathoarder.com wss://relay.ditto.pub wss://bucket.coracle.social;base-uri 'none';form-action 'none'">
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-+73fccIxFBT/HUIK65rXPfIZuqogV0zchbrpVOfKvO4=' 'sha256-kVHHHTCmmhDnJifB33Wal2/RhrPcsHj/04tqLH59Ldc=' 'sha256-RjwAmvwfH4fq+MD7YdLcizSIFVPZgVnUE4qQ0YV3k7s=' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=';style-src 'unsafe-inline';img-src 'self' data:;font-src data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://relay.primal.net wss://relay.snort.social wss://relay.nostr.net wss://nostr.data.haus wss://nostr-pub.wellorder.net wss://nostr.sathoarder.com wss://relay.ditto.pub wss://bucket.coracle.social;base-uri 'none';form-action 'none'">
 <meta name="robots" content="noindex"><meta name="description" content="Punktezähler für das Würfelspiel 10000">
 <meta name="apple-mobile-web-app-title" content="Zehntausitti"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -186,6 +186,28 @@ dialog.oben{margin:max(8px,env(safe-area-inset-top,0px)) auto auto}#kw{width:100
 #sm{overflow-x:clip} /* hereinfliegende Würfel */
 /* Handy im Querformat: Spieler links, Eingabe rechts daneben */
 @media(orientation:landscape) and (max-height:540px) and (min-width:540px){#spiel .bar>div{max-width:none}#spiel .bar{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}#spiel main{max-width:none;margin:0;width:50%;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:4px;padding-bottom:16px!important}.pad{left:50%;padding-left:4px;padding-right:max(8px,env(safe-area-inset-right,0px))}.pad>div{max-width:none;padding:8px}.pad .tasten{margin-top:6px}.pad .seg button{min-height:40px}}
+/* Regeln vom 31.12.2026: Werte des Zuges, Karten, Spielerzeilen */
+.t4{grid-template-columns:repeat(4,1fr)}.t4 button{min-height:52px;padding:2px}.t4 b{font-size:clamp(17px,5.2vw,22px)}.t4 .klein b{font-size:16px;color:var(--ink)}
+.dran{grid-template-columns:44px minmax(0,1fr) auto auto;gap:8px 10px}.dran .kopfz,.zn,.pz{padding:0;text-align:left;min-width:0}.dran .pz{text-align:right}.dran .pz small{display:block;font-size:13px;line-height:1.2;color:var(--dim)}
+.werte{grid-column:1/-1;display:flex;gap:6px;margin-top:2px}.werte>div{flex:1 1 0;min-width:0;padding:7px 10px 8px;border-radius:10px;background:var(--mulde);box-shadow:inset 0 0 0 1.5px var(--aus);font-size:13px;line-height:1.25;color:var(--dim)}.werte .num{display:block;margin-top:3px}
+.dran .werte .num{font-size:clamp(21px,6.4vw,27px);color:var(--ink);text-shadow:none}.dran .werte .jetzt .num{color:#ffeaf5;text-shadow:0 0 14px var(--pink),0 0 4px var(--pink)}.dran .werte .null .num{color:var(--dim);text-shadow:none}.werte .jetzt{box-shadow:inset 0 0 0 1.5px var(--pink-hell)}
+.werte small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dran .null0{grid-column:1/-1;min-height:44px;padding:6px 10px;font-size:15px}
+.karte{width:36px;height:44px;padding:0;display:grid;place-items:center}.karte i{width:18px;height:26px;border-radius:4px;border:1.5px dashed #8a76ab}.karte.g i{border:0;background:#ffd400;box-shadow:0 0 0 1.5px #fff3b0,0 0 12px #ffd400b3}.karte.r i{border:0;background:#ff1f3d;box-shadow:0 0 0 1.5px #ffc2ca,0 0 12px #ff1f3db3}
+.zeile{grid-template-columns:28px minmax(0,1fr) 36px auto;gap:6px 8px;padding:3px 14px 3px 12px}.zn{min-height:44px}.zn b{display:block}.zn small,.kopfz small{display:block;font:500 13px/1.25 Figtree,sans-serif;color:var(--dim)}.zn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zeile .pz{min-height:44px}.warn{color:#ffb3c4!important}
+@media(max-width:739px){#zeilen.viele{display:grid;grid-template-columns:1fr 1fr;gap:6px}#zeilen.viele .zeile{grid-template-columns:minmax(0,1fr) 28px auto;gap:0 4px;margin:0;padding:2px 10px}#zeilen.viele .ic{display:none}#zeilen.viele .karte{width:28px}#zeilen.viele .num{font-size:20px}#zeilen.viele .zn b{font-size:15px}#zeilen.viele .zn small{font-size:12px}}
+.rang{grid-template-columns:30px 32px minmax(0,1fr) 36px auto}.zahl{width:100%;height:54px;padding:0 16px;border:0;border-radius:10px;background:var(--mulde);box-shadow:inset 0 0 0 2px var(--knopfrand);color:var(--ink);font:400 24px Tilt,Figtree,sans-serif}
+#dlg .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}#dlg .chips button{min-height:46px;padding:2px;border-radius:10px;font-size:15px;font-weight:700;background:var(--feld);box-shadow:inset 0 0 0 2px var(--knopfrand)}
+.kw{display:flex;gap:6px}.kw button{flex:1;min-height:52px;display:flex;gap:9px;align-items:center;justify-content:center;border-radius:10px;font-weight:700;background:var(--feld);box-shadow:inset 0 0 0 2px var(--aus)}.kw button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--cyan-hell),0 0 10px #1fc4ff80}.kw .karte{width:18px;height:26px}#dlg h3+.dim{margin:0 0 6px}
+#blitz .grundz{font-size:18px;color:var(--ink)}
+@media(min-width:740px) and (min-height:900px) and (orientation:portrait),(min-width:960px) and (min-height:560px) and (orientation:landscape){.dran{grid-template-columns:72px minmax(0,1fr) auto auto}.dran .werte .num{font-size:38px}.werte>div{font-size:16px;padding:10px 16px}.t4{grid-template-columns:repeat(8,1fr)}.t4 button{min-height:70px}.karte{width:48px}.karte i{width:24px;height:34px}.zeile{grid-template-columns:28px minmax(0,1fr) 48px auto}.rang{grid-template-columns:30px 32px minmax(0,1fr) 48px auto}}
+@media(max-height:700px) and (max-width:700px){.dran{grid-template-columns:32px minmax(0,1fr) auto auto;padding:12px 14px;gap:5px 8px}.dran .ic{width:32px;height:32px}.t4 button{min-height:44px}.werte>div{padding:4px 9px 5px}.dran .null0{min-height:40px;padding:2px 8px}}
+.dran .kopfz b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}
+@media(max-width:739px){#zeilen.viele{gap:5px}#zeilen.viele .zn,#zeilen.viele .pz,#zeilen.viele .karte{min-height:42px;height:42px}#zeilen.viele .zeile{min-height:44px;padding-block:1px}.dran{padding:16px 18px}.dran .null0{min-height:42px}}
+@media(max-width:350px){.werte>div{padding-inline:7px;font-size:12px}}
+@media(max-height:700px) and (max-width:700px){.dran{padding:11px 14px;margin:6px 0}.pad>div{padding:7px}.pad .seg{margin-bottom:4px;padding:3px}.pad .seg button{min-height:38px}.pad .tasten{margin-bottom:2px;gap:5px}.grund{margin-bottom:3px}.pad .row{margin-bottom:5px}.pad .row .btn{min-height:44px}.pad .go{min-height:50px}.werte{margin-top:0}.dran .null0{min-height:38px}}
+#dlg h2~h2{margin-top:20px}
+@media(orientation:landscape) and (max-height:540px) and (min-width:540px){.t4 button{min-height:42px}.pad .row .btn{min-height:42px}.pad .go{min-height:46px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
@@ -200,10 +222,8 @@ dialog.oben{margin:max(8px,env(safe-area-inset-top,0px)) auto auto}#kw{width:100
 <div class="wahl breit" id="art"><button data-v="zaehlen"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="9" y="5" width="28" height="36" rx="4"/><path d="M15 14H31M15 22H31M15 30H24"/></svg><b>Echte Würfel</b>Die App zählt mit</button><button data-v="wuerfeln"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="7" y="7" width="32" height="32" rx="7"/><path d="M16 16h.01M30 16h.01M23 23h.01M16 30h.01M30 30h.01" stroke-width="5"/></svg><b>In der App</b>Handy würfelt für euch</button></div>
 <button class="btn breit" id="on" style="width:100%;margin-top:10px">Online spielen, jeder am eigenen Handy</button>
 <div><h2>Spieler</h2><div class="card" id="pls"></div><div class="row" style="margin-top:12px"><button class="btn" id="add" style="flex:1.6">Spieler hinzufügen</button><button class="btn" id="misch" style="flex:1">Mischen</button></div><p class="small dim" style="margin:8px 6px 0">Oben fängt an. Zum Verschieben am Griff rechts ziehen.</p></div>
-<div><h2>Würfel</h2><div class="seg" id="n"><button data-v="5">5 Würfel</button><button data-v="6">6 Würfel</button></div>
-<h2>Zielpunkte</h2><div class="seg" id="ziel"><button data-v="5000">5.000</button><button data-v="10000">10.000</button><button data-v="15000">15.000</button></div>
-<details class="card" style="margin-top:26px" id="hr"><summary><span>Hausregeln <span class="dim" id="hrz"></span></span></summary><div id="regeln"></div><button class="btn" id="std" style="width:100%;margin:6px 0 10px">Auf Standard zurücksetzen</button></details>
-<details class="card" style="margin-top:12px"><summary>So wird gezählt</summary><div id="hilfe" class="small"></div></details></div>
+<div><div id="regeln"></div>
+<details class="card" style="margin-top:26px"><summary>So wird gezählt</summary><div id="hilfe" class="small"></div></details></div>
 <button class="btn breit" id="zv" style="margin-top:12px;width:100%">Verlauf und Statistik</button>
 <div class="dock breit"><button class="btn" id="fort" style="width:100%;margin-bottom:7px">Letztes Spiel fortsetzen</button><button class="btn go" id="los">Spiel starten</button></div>
 <div class="breit"><details id="hs"><summary>Als App auf den Startbildschirm</summary><div class="card"><h3>iPhone und iPad</h3><ol><li>Tippe in Safari auf „Teilen“, das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, steckt es im Menü neben der Adresse.</li><li>Wähle „Zum Home-Bildschirm“. Lass den Schalter für die Web-App eingeschaltet und tippe auf „Hinzufügen“.</li></ol><h3>Android</h3><ol><li>Tippe in Chrome oben rechts auf die drei Punkte.</li><li>Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“ und bestätige.</li></ol><p>Auf dem iPhone startet die App dort leer. Namen und Spiele aus Safari werden nicht übernommen.</p><p>Nach dem ersten Öffnen startet die App auch ohne Internet.</p></div></details><nav class="links" style="margin-top:0"><button id="ds">Datenschutz</button><button id="liz">Lizenzen</button></nav><p class="cr">© 2026 Benedict Hoffmann</p></div>
@@ -230,37 +250,80 @@ ${Ye}`;Ze.test(B)&&(We(j),j=setTimeout(Be,Au),et(j))},Oe=()=>{p.iceGatheringStat
 */
 </script>
 <script id="regelwerk">
-/* ===== Spielregeln, ohne Bezug zur Oberfläche ===== */
-const STD={n:6,ziel:10000,gleiche:'doppelt',strasse:2000,paare:0,einstieg:0,min:0,pflicht:0,beleg:0,leer:0,ende:'runde'};
-/* Wert von k gleichen Würfeln (k ab 3), null = diese Anzahl zählt nicht als Gruppe */
-function gruppe(f,k,R){const b=f===1?1000:f*100;return k<3?null:k===3?b:R.gleiche==='doppelt'?b*2**(k-3):R.gleiche==='plus'?b*(k-2):R.gleiche==='fest'?(k-3)*1000:null}
-/* Bester Wert, wenn ALLE Würfel aus a in einem Wurf herausgelegt werden. null = mindestens einer zählt nicht. g = enthält drei oder mehr gleiche */
+/* ===== Spielregeln, ohne Bezug zur Oberfläche =====
+   Drei Regelsätze: v:2 = Sitti-Regeln (Standard). Einstellbar sind dort nur ziel, rechteck (1/0) und ende ('sieger' = Schluss beim ersten Sieger, 'rang' = Plätze ausspielen).
+   v:3 = frühere Regeln, satz 'klassisch' (fest, nur ziel) oder 'eigene' (alles einstellbar), gerechnet in den Funktionen mit K am Ende.
+   Spiele ohne v sind älter und stehen nur noch im Verlauf, dafür gibt es standAlt */
+const KLA={v:3,satz:'klassisch',n:6,ziel:10000,gleiche:'doppelt',strasse:2000,paare:0,einstieg:0,min:0,pflicht:0,beleg:0,leer:0,ende:'runde'};
+const STD={v:2,n:6,ziel:10000,rechteck:1,ende:'sieger'},MIN=350,STRAFE=-1000,WUERFE=3;
+/* Wert von k gleichen Würfeln (k ab 3): drei zählen Augen mal 100 (Einser 1000), jeder weitere verdoppelt */
+const gruppe=(f,k)=>k<3?null:(f===1?1000:f*100)*2**(k-3);
+/* Bester Wert, wenn ALLE Würfel aus a in einem Wurf herausgelegt werden. null = mindestens einer zählt nicht */
 function wert(a,R){
- if(!a.length)return null;
- const z=[0,0,0,0,0,0,0];a.forEach(f=>z[f]++);let p=0,g=false;
+ if(!a.length)return null;if(R.v===3)return wertK(a,R);
+ const z=[0,0,0,0,0,0,0];a.forEach(f=>z[f]++);let p=0;
+ for(let f=1;f<7&&p!==null;f++){const e=f===1?100:f===5?50:null,B=[0];
+  for(let k=1;k<=z[f];k++){let b=e!==null&&B[k-1]!==null?B[k-1]+e:null;for(let j=3;j<=k;j++)if(B[k-j]!==null)b=Math.max(b??0,B[k-j]+gruppe(f,j));B[k]=b}
+  p=B[z[f]]===null?null:p+B[z[f]]}
+ if(a.length===6){const m=z.filter(Boolean).sort().join('');
+  if(m==='111111')p=Math.max(p??0,2000);                 /* Straße */
+  if(m==='222'&&R.rechteck)p=Math.max(p??0,500);         /* Rechteck: drei verschiedene Paare */
+  if(m==='123')p=Math.max(p??0,1000)}                    /* Pyramide: Trio, Duo, Single */
+ return p===null?null:{p}}
+/* Alle Würfel eines Wurfs, die man herauslegen kann, als Platznummern */
+function zaehlende(a,R){if(wert(a,R))return a.map((_,i)=>i);if(R.v===3)return zaehlendeK(a,R);
+ const z=[0,0,0,0,0,0,0];a.forEach(f=>z[f]++);return a.map((f,i)=>f===1||f===5||z[f]>2?i:-1).filter(i=>i>=0)}
+/* Zwischenstand eines Zuges aus den herausgelegten Würfen. w0 = Würfel zu Beginn. frei = Würfel für den nächsten Wurf, wn = Würfe seit dem Start oder seit alle gezählt haben */
+function zug(w,R,w0=R.n){if(R.v===3)return zugK(w,R);let p=0,frei=w0,wn=0,voll=false;for(const a of w){p+=wert(a,R).p;frei-=a.length;wn++;voll=frei<1;if(voll){frei=6;wn=0}}return{p,frei,wn,voll}}
+/* Spielstand aus der Liste Z. Einträge:
+   {p,w,j} Spieler j sichert p Punkte (mit übernommenen), w Würfel bleiben übrig (0 = unbekannt)
+   {x:1,l,j} Niete, l:1 = mit sechs Würfeln.  {i,d} Punkte von Spieler i von Hand geändert.  {i,f} Zähler der vergeblichen Versuche von Hand gesetzt
+   Ergebnis: pkt, f vergebliche Versuche, log Züge je Spieler, vorab Korrekturen vor dem ersten Zug, dran, start = Angebot an den Nächsten, fertig = Reihenfolge im Ziel, z Zahl der Züge, zuege gelesene Einträge, lz letzter Spieler */
+function stand(Z,N,R){if(R.v===3)return standK(Z,N,R);if(R.v!==2)return standAlt(Z,N,R);
+ const pkt=Array(N).fill(0),f=Array(N).fill(0),vorab=Array(N).fill(0),log=Array.from({length:N},()=>[]);let fertig=[],dran=0,start=null,z=0,k=0,lz=-1,ende=false;
+ const weiter=()=>{for(let n=0;n<N&&fertig.includes(dran);n++)dran=(dran+1)%N};
+ for(const e of Z){
+  if(e.i!==undefined){if(e.f!==undefined)f[e.i]=e.f;else{pkt[e.i]+=e.d;const l=log[e.i].at(-1);if(l){l.k+=e.d;l.s=pkt[e.i]}else vorab[e.i]+=e.d}}
+  else{if(ende)break;const i=e.j;let d=0,drei=false;
+   if(!e.x){d=e.p;f[i]=0;start={p:e.p,w:e.w||0}}
+   else{start=null;if(e.l)d=STRAFE;else if(++f[i]>2){d=STRAFE;f[i]=0;drei=true}}
+   pkt[i]+=d;log[i].push({d,x:!!e.x,l:!!e.l,drei,s:pkt[i],k:0,z:k});z++;lz=i;dran=(i+1)%N}
+  k++;fertig=fertig.filter(i=>pkt[i]>=R.ziel);const neu=pkt.map((_,i)=>i).filter(i=>pkt[i]>=R.ziel&&!fertig.includes(i));fertig.push(...neu.sort((a,b)=>a===lz?-1:b===lz?1:pkt[b]-pkt[a]));
+  ende=fertig.length>=(R.ende==='rang'?N-1:1);weiter()}
+ return{zuege:k,z,pkt,f,vorab,log,dran,start:ende?null:start,fertig,lz,runde:1+log[dran].length,ende,sieger:ende?[fertig[0]]:[]}}
+/* Spiele vor dem 31.12.2026: Z der Reihe nach, {x:1,l:1} = nichts im ersten Wurf */
+function standAlt(Z,N,R){const pkt=Array(N).fill(0),log=Array.from({length:N},()=>[]);let aus=-1,ende=false,k=0;
+ for(const e of Z){if(ende)break;const i=k%N,d=e.x?(e.l?R.leer:0):e.p;pkt[i]+=d;log[i].push({d,x:!!e.x,s:pkt[i],k:0,z:k});if(aus<0&&pkt[i]>=R.ziel)aus=k;k++;if(aus>=0&&(R.ende==='sofort'||k-aus>=N))ende=true}
+ const max=Math.max(...pkt);return{zuege:k,z:k,pkt,log,dran:k%N,start:null,ende,sieger:ende?pkt.map((p,i)=>p===max?i:-1).filter(i=>i>=0):[]}}
+/* ----- Klassisch und eigene Regeln (v:3): beliebig viele Würfe, keine Übernahme, kein Zähler für vergebliche Versuche ----- */
+/* Wert von k gleichen Würfeln (k ab 3), null = diese Anzahl zählt nicht als Gruppe */
+function gruppeK(f,k,R){const b=f===1?1000:f*100;return k<3?null:k===3?b:R.gleiche==='doppelt'?b*2**(k-3):R.gleiche==='plus'?b*(k-2):R.gleiche==='fest'?(k-3)*1000:null}
+/* wie wert(), g = enthält drei oder mehr gleiche */
+function wertK(a,R){const z=[0,0,0,0,0,0,0];a.forEach(f=>z[f]++);let p=0,g=false;
  for(let f=1;f<7;f++){const e=f===1?100:f===5?50:null,B=[{p:0,g:false}];
   for(let k=1;k<=z[f];k++){let b=e!==null&&B[k-1]?{p:B[k-1].p+e,g:B[k-1].g}:null;
-   for(let j=3;j<=k;j++){const w=gruppe(f,j,R),v=B[k-j];if(w!==null&&v&&(!b||v.p+w>b.p))b={p:v.p+w,g:true}}B[k]=b}
+   for(let j=3;j<=k;j++){const w=gruppeK(f,j,R),v=B[k-j];if(w!==null&&v&&(!b||v.p+w>b.p))b={p:v.p+w,g:true}}B[k]=b}
   if(p!==null){const b=B[z[f]];if(b){p+=b.p;g=g||b.g}else p=null}}
- let r=p===null?null:{p,g};
- const mehr=w=>{if(w&&(!r||w>r.p))r={p:w,g:false}};
- if(a.length===R.n){const v=z.filter(Boolean).length;
-  if(v===R.n&&(R.n===6||!z[1]||!z[6]))mehr(R.strasse);
-  if(R.n===6&&v===3&&z.every(c=>c===0||c===2))mehr(R.paare)}
+ let r=p===null?null:{p,g};const mehr=w=>{if(w&&(!r||w>r.p))r={p:w,g:false}};
+ if(a.length===R.n){const v=z.filter(Boolean).length;if(v===R.n&&(R.n===6||!z[1]||!z[6]))mehr(R.strasse);if(R.n===6&&v===3&&z.every(c=>c===0||c===2))mehr(R.paare)}
  return r}
-/* Alle Würfel eines Wurfs, die man herauslegen kann, als Platznummern */
-function zaehlende(a,R){if(wert(a,R))return a.map((_,i)=>i);
- const z=[0,0,0,0,0,0,0];a.forEach(f=>z[f]++);const max=z.map((c,f)=>{if(f===1||f===5)return c;for(;c>0;c--)if(wert(Array(c).fill(f),R))return c;return 0});
- return a.map((f,i)=>max[f]-->0?i:-1).filter(i=>i>=0)}
-/* Zwischenstand eines Zuges aus den herausgelegten Würfen */
-function zug(w,R){let p=0,liegt=0,offen=false,voll=false;
- for(const a of w){const v=wert(a,R);p+=v.p;if(offen&&a.some(f=>f===1||f===5)&&(!v.g||a.some(f=>(f===1||f===5)&&a.filter(x=>x===f).length<3)))offen=false;if(v.g&&R.beleg)offen=true;liegt+=a.length;voll=liegt===R.n;if(voll)liegt=0}
- return{p,frei:R.n-liegt,offen,voll}}
-/* Spielstand aus der Liste der Züge. Zug: {p:Punkte} gesichert, {x:1} nichts, {x:1,l:1} nichts im ersten Wurf */
-function stand(Z,N,R){const pkt=Array(N).fill(0),drin=Array(N).fill(false),log=Array.from({length:N},()=>[]);let aus=-1,ende=false,k=0;
- for(const e of Z){if(ende)break;const i=k%N,d=e.x?(e.l?R.leer:0):e.p;pkt[i]+=d;if(!e.x)drin[i]=true;log[i].push({d,x:!!e.x,s:pkt[i]});if(aus<0&&pkt[i]>=R.ziel)aus=k;k++;
-  if(aus>=0&&(R.ende==='sofort'||k-aus>=N))ende=true}
- const max=Math.max(...pkt);return{zuege:k,pkt,drin,log,dran:k%N,runde:1+Math.floor(k/N),letzte:aus>=0&&!ende,max,ende,sieger:ende?pkt.map((p,i)=>p===max?i:-1).filter(i=>i>=0):[]}}
+function zaehlendeK(a,R){const z=[0,0,0,0,0,0,0];a.forEach(f=>z[f]++);const max=z.map((c,f)=>{if(f===1||f===5)return c;for(;c>0;c--)if(wertK(Array(c).fill(f),R))return c;return 0});return a.map((f,i)=>max[f]-->0?i:-1).filter(i=>i>=0)}
+/* offen = Dreier wartet noch auf eine 1 oder 5 */
+function zugK(w,R){let p=0,liegt=0,offen=false,voll=false;
+ for(const a of w){const v=wertK(a,R);p+=v.p;if(offen&&a.some(f=>f===1||f===5)&&(!v.g||a.some(f=>(f===1||f===5)&&a.filter(x=>x===f).length<3)))offen=false;if(v.g&&R.beleg)offen=true;liegt+=a.length;voll=liegt===R.n;if(voll)liegt=0}
+ return{p,frei:R.n-liegt,offen,voll,wn:0}}
+/* Einträge wie in stand(), l:1 = nichts im ersten Wurf. aus = wer das Ziel zuerst erreicht hat, Schluss ist, wenn er wieder dran wäre */
+function standK(Z,N,R){const pkt=Array(N).fill(0),drin=Array(N).fill(false),f=Array(N).fill(0),vorab=Array(N).fill(0),log=Array.from({length:N},()=>[]);let dran=0,z=0,k=0,lz=-1,aus=-1,ende=false;
+ for(const e of Z){
+  if(e.i!==undefined){if(e.f===undefined){pkt[e.i]+=e.d;const l=log[e.i].at(-1);if(l){l.k+=e.d;l.s=pkt[e.i]}else vorab[e.i]+=e.d}}
+  else{if(ende)break;const i=e.j,d=e.x?(e.l?R.leer:0):e.p;if(!e.x)drin[i]=true;pkt[i]+=d;log[i].push({d,x:!!e.x,l:!!e.l,drei:false,s:pkt[i],k:0,z:k});z++;lz=i;dran=(i+1)%N}
+  k++;if(aus>=0&&pkt[aus]<R.ziel)aus=-1;if(aus<0)aus=pkt[lz]>=R.ziel?lz:pkt.findIndex(p=>p>=R.ziel);ende=aus>=0&&(R.ende==='sofort'||dran===aus)}
+ const max=Math.max(...pkt);return{zuege:k,z,pkt,f,vorab,drin,log,dran,start:null,fertig:[],lz,runde:1+log[dran].length,letzte:aus>=0&&!ende,max,ende,sieger:ende?pkt.map((p,i)=>p===max?i:-1).filter(i=>i>=0):[]}}
+/* Grund, warum noch nicht gesichert werden darf, sonst '' */
+function sperreK(p,drin,offen,voll,R){const m=drin?R.min:Math.max(R.min,R.einstieg);return offen?'Erst mit einer 1 oder 5 bestätigen':voll&&R.pflicht?'Alle haben gezählt, du musst weiterwürfeln':p<m?`Sichern erst ab ${m} Punkten`:''}
+/* Rangliste: erst die im Ziel in ihrer Reihenfolge, dann nach Punkten */
+const platz=st=>{const F=st.fertig||[];return[...F,...st.pkt.map((_,i)=>i).filter(i=>!F.includes(i)).sort((a,b)=>st.pkt[b]-st.pkt[a])]};
+const stelle=(st,i)=>{const F=st.fertig||[];return F.includes(i)?F.indexOf(i)+1:1+F.length+st.pkt.filter((p,j)=>!F.includes(j)&&p>st.pkt[i]).length};
 /* Statistik über beendete Spiele, je Name. Spieler ohne eigenen Namen (o) zählen nicht mit. A: [{id,t,P,R,art,Z}] */
 function statistik(A){const M=new Map();
  for(const g of A){const st=stand(g.Z,g.P.length,g.R),da=new Set,sg=new Set;g.P.forEach((p,i)=>{if(p.o)return;const k=p.name.trim().toLowerCase();
@@ -269,9 +332,6 @@ function statistik(A){const M=new Map();
   if(!da.has(k)){da.add(k);m.spiele++}if(st.sieger.includes(i)&&!sg.has(k)){sg.add(k);m.siege++}
   for(const l of st.log[i]){m.zuege++;m.summe+=l.d;if(l.x)m.nichts++;else m.best=Math.max(m.best,l.d)}m.hoch=Math.max(m.hoch,st.pkt[i])})}
  return[...M.values()].map(m=>({...m,schnitt:m.zuege?Math.round(m.summe/m.zuege):0})).sort((a,b)=>b.siege-a.siege||b.siege/b.spiele-a.siege/a.spiele||b.schnitt-a.schnitt||a.name.localeCompare(b.name))}
-/* Grund, warum noch nicht gesichert werden darf, sonst '' */
-function sperre(p,drin,offen,voll,R){const m=drin?R.min:Math.max(R.min,R.einstieg);
- return offen?'Erst mit einer 1 oder 5 bestätigen':voll&&R.pflicht?'Alle Würfel haben gezählt, du musst weiterwürfeln':p<m?`Sichern erst ab ${m} Punkten`:''}
 </script>
 <script>
 /* ===== Werkzeuge ===== */
@@ -430,17 +490,23 @@ $('ton').onclick=()=>{TON=TON?0:1;wr('ton',TON);tonKnopf();snd('plop')};
 
 /* ===== Einstellungen: S = Startseite, S.G = laufendes Spiel mit eigener Kopie der Regeln =====
    Gespeichert wird nur die Liste der Züge G.Z, der Stand wird immer daraus berechnet. G.T = angefangener Zug */
-const fmt=v=>v.toLocaleString('de-DE'),plus=v=>(v<0?'−':'+')+fmt(Math.abs(v));
-const zugNeu=()=>({k:[],w:[],a:[],r:null,h:[]}); /* k Punktetasten, w herausgelegte Würfe, a aktueller Wurf (echte Würfel), r Wurf der App, h davon ausgewählt */
+const fmt=v=>v.toLocaleString('de-DE').replace('-','−'),plus=v=>(v<0?'−':'+')+fmt(Math.abs(v));
+const zugNeu=()=>({k:[],w:[],a:[],r:null,h:[],n:0}); /* k Punktetasten, w herausgelegte Würfe, a aktueller Wurf (echte Würfel), r Wurf der App, h davon ausgewählt, n:1 = übernommene Punkte verworfen */
 const neu=()=>({scr:'start',art:'zaehlen',eing:'punkte',P:[{name:'',col:'galaxie'},{name:'',col:'zucker'}],R:{...STD},G:null,N:null,on:{name:'',col:'galaxie'},f:1});
 const heil=a=>{if(!a||typeof a!=='object')return null;const ok=(P,n)=>Array.isArray(P)&&P.length>=n&&P.every(p=>typeof p?.name==='string'),G=a.G; /* unlesbare Teile weglassen, damit die App immer startet */
  if(!ok(a.P,2))delete a.P;if(typeof a.on?.name!=='string')delete a.on;if(G&&!(ok(G.P,2)&&Array.isArray(G.Z)&&G.R&&['k','w','a','h'].every(k=>Array.isArray(G.T?.[k]))))a.G=null;if(a.N?.lob&&!ok(a.N.lob.P,1)||a.N?.phase==='lobby'&&!a.N.lob)a.N=null;return a};
-const alt=heil(window.claude?.hot?.data?.S||rd('state',null));let S=Object.assign(neu(),alt,{f:1});S.R={...STD,...S.R};for(const p of[...S.P,S.on,...(S.G?.P||[]),...(S.N?.lob?.P||[])])p.col=farbe(p.col).id;
+const alt=heil(window.claude?.hot?.data?.S||rd('state',null));let S=Object.assign(neu(),alt,{f:1});if(!S.R.v){const o={...KLA,...S.R,v:3,satz:'eigene'};S.saetze={eigene:o};S.R={...STD,ziel:o.ziel};S.N=null;
+ /* einmalig: ein laufendes Spiel aus der Zeit vor den Sitti-Regeln läuft mit seinen eigenen Regeln weiter */
+ if(S.G){const G=S.G,N=G.P.length;if(G.on){S.G=null;S.scr='start'}else S.G={...G,R:{...KLA,...G.R,v:3,satz:'eigene'},Z:G.Z.map((e,k)=>e.x?{x:1,l:e.l?1:0,j:k%N}:{p:e.p,w:0,j:k%N}),T:{...zugNeu(),...G.T}}}}
+S.R={...(S.R.v===3?KLA:STD),...S.R};for(const p of[...S.P,S.on,...(S.G?.P||[]),...(S.N?.lob?.P||[])])p.col=farbe(p.col).id;
 /* einmalig: wer die Startfarben nie geändert hat, bekommt die neuen */
 if(alt&&!alt.f){if(S.P.length===2&&S.P.every(p=>!p.name.trim())&&S.P[0].col==='pink'&&['weiss','cyan'].includes(S.P[1].col)){S.P[0].col='galaxie';S.P[1].col='zucker'}if(!S.on.name&&S.on.col==='pink')S.on.col='galaxie'}
 const spielId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(S.G&&!S.G.id)S.G.id=spielId();
-/* Verlauf: nur beendete Spiele, höchstens MAXS, gespeichert in Kurzform (Zug als Zahl: Punkte, 0 = nichts, -1 = nichts im ersten Wurf). Wird ein Ende zurückgenommen oder korrigiert, zieht der Verlauf nach */
-const MAXS=3000,kurz=g=>({...g,Z:g.Z.map(e=>e.x?(e.l?-1:0):e.p)}),lang=g=>({...g,Z:g.Z.map(e=>typeof e!=='number'?e:e>0?{p:e}:{x:1,l:e?1:0})});
+/* Verlauf: nur beendete Spiele, höchstens MAXS, gespeichert in Kurzform (jeder Zug als Zahl). Wird ein Ende zurückgenommen oder korrigiert, zieht der Verlauf nach */
+const MAXS=3000;
+/* Kurzform neuer Spiele: gesichert = Punkte*100+Restwürfel*10+Spieler, Niete = -(Spieler+1), mit sechs Würfeln -(Spieler+11), Korrekturen bleiben Objekte. Ältere Spiele: Punkte, 0, -1 */
+const kurz=g=>({...g,Z:g.Z.map(e=>!g.R.v?(e.x?(e.l?-1:0):e.p):e.i!==undefined?e:e.x?-(e.j+(e.l?11:1)):e.p*100+(e.w||0)*10+e.j)});
+const lang=g=>({...g,Z:g.Z.map(e=>typeof e!=='number'?e:!g.R.v?(e>0?{p:e}:{x:1,l:e?1:0}):e<0?{x:1,l:e<-10?1:0,j:(-e-1)%10}:{p:Math.floor(e/100),w:Math.floor(e/10)%10,j:e%10})});
 let A=rd('archiv',[]),VT='spiele',voll=false,mehr=50;A=Array.isArray(A)?A.filter(g=>Array.isArray(g?.Z)&&Array.isArray(g.P)&&g.R).map(lang):[];
 const sichereA=()=>{try{localStorage.setItem(KEY+'archiv',JSON.stringify(A.map(kurz)));voll=false}catch{voll=true}return!voll};
 function archiv(){const G=S.G;if(!G)return;const i=A.findIndex(a=>a.id===G.id),e=jetzt().ende;if(!e&&i<0)return;
@@ -457,117 +523,164 @@ const druck=(box,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('a
 const wf=f=>`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="37" rx="8" fill="#f6efff" stroke="#fff"/><rect x="1.500" y="1.500" width="37" height="37" rx="8" fill="url(#licht)" opacity=".55"/><g fill="#1c0b30">${[[1,3,5].includes(f)&&[20,20],f>1&&[11,11],f>1&&[29,29],f>3&&[29,11],f>3&&[11,29],f>5&&[11,20],f>5&&[29,20]].filter(Boolean).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.900"/>`).join('')}</g></svg>`;
 const FN=['','Eins','Zwei','Drei','Vier','Fünf','Sechs'];
 
-/* ===== Hausregeln: neue Regel = eine Zeile hier, ein Wert in STD und die Rechnung im Regelblock ===== */
+/* ===== Regelsätze: Sitti-Regeln (Standard), Klassisch, eigene Regeln ===== */
+const SATZ={sitti:['Sitti-Regeln','Sitti-Regeln','Höchstens 3 Würfe, sichern ab 350, der Nächste darf Punkte übernehmen. Nieten können 1.000 Punkte kosten.'],klassisch:['Klassisch','Klassische Regeln','Beliebig viele Würfe, sichern mit jeder Punktzahl, keine Strafen. Erreicht jemand das Ziel, haben alle anderen noch einen Zug.'],eigene:['Eigene','Eigene Regeln','Wie die klassischen Regeln, aber ihr legt jede Einzelheit selbst fest.']},satz=R=>R.v===2?'sitti':R.satz;
+/* Auswahl der eigenen Regeln: Schlüssel in KLA, Titel, Erklärung, Werte */
 const HR=[
- ['gleiche','Vier und mehr gleiche','Was jeder Würfel über den Dreier hinaus bringt.',[['doppelt','Verdoppelt'],['plus','Dreierwert dazu'],['fest','1000 / 2000 / 3000'],['aus','Zählt nicht']]],
- ['strasse','Straße','Alle Würfel in einer Reihe, in einem Wurf.',[[0,'Aus'],[1000,'1000'],[1500,'1500'],[2000,'2000'],[3000,'3000']]],
- ['paare','Drei Paare','Nur mit 6 Würfeln, in einem Wurf.',[[0,'Aus'],[1000,'1000'],[1500,'1500']]],
- ['einstieg','Einstieg','So viele Punkte braucht der erste gesicherte Zug.',[[0,'Aus'],[350,'350'],[500,'500'],[1000,'1000']]],
+ ['n','Würfel','',[[5,'5 Würfel'],[6,'6 Würfel']]],
+ ['gleiche','Vier und mehr gleiche','Was jeder Würfel über den Dreier hinaus bringt.',[['doppelt','Verdoppelt'],['plus','Dreierwert dazu'],['fest','1.000 / 2.000 / 3.000'],['aus','Zählt nicht']]],
+ ['strasse','Straße','Alle Würfel in einer Reihe, in einem Wurf.',[[0,'Aus'],[1000,'1.000'],[1500,'1.500'],[2000,'2.000'],[3000,'3.000']]],
+ ['paare','Drei Paare','In einem Wurf.',[[0,'Aus'],[1000,'1.000'],[1500,'1.500']]],
+ ['einstieg','Einstieg','So viele Punkte braucht der erste gesicherte Zug.',[[0,'Aus'],[350,'350'],[500,'500'],[1000,'1.000']]],
  ['min','Mindestpunkte je Zug','Vorher darf man nicht sichern.',[[0,'Aus'],[300,'300'],[350,'350'],[500,'500']]],
  ['beleg','Dreier bestätigen','Nach drei oder mehr gleichen muss später noch eine 1 oder 5 fallen. Bei echten Würfeln prüft die App das nur, wenn ihr die Würfel antippt.',[[0,'Aus'],[1,'An']]],
  ['pflicht','Alle Würfel gezählt','Darf man aufhören oder muss man weiterwürfeln? Bei echten Würfeln prüft die App das nur, wenn ihr die Würfel antippt.',[[0,'Freiwillig'],[1,'Weiter ist Pflicht']]],
- ['leer','Nichts im ersten Wurf','Strafe oder Belohnung, wenn gleich der erste Wurf nichts bringt.',[[0,'0'],[-1000,'−1000'],[1000,'+1000']]],
- ['ende','Wenn jemand das Ziel erreicht','Bekommen die anderen noch einen Zug?',[['runde','Noch ein Zug'],['sofort','Sofort gewonnen']]]];
-function hilfe(R){const m=gruppe(2,4,R),z=[['Jede 1','100'],['Jede 5','50'],['Drei 1er','1000'],['Drei andere gleiche','Augenzahl × 100'],['Vier 2er',m===null?'200, der vierte zählt nicht':fmt(m)]];
+ ['leer','Nichts im ersten Wurf','Strafe oder Belohnung, wenn gleich der erste Wurf nichts bringt.',[[0,'0'],[-1000,'−1.000'],[1000,'+1.000']]],
+ ['ende','Wenn jemand das Ziel erreicht','Bekommen die anderen noch einen Zug?',[['runde','Noch ein Zug'],['sofort','Sofort Schluss']]]];
+/* Anderen Regelsatz einsetzen. Jeder Satz merkt sich seine Einstellungen, der Zielwert bleibt */
+function satzWechsel(R,k){const M=S.saetze??={},z=R.ziel;M[satz(R)]={...R};const n=k==='sitti'?{...STD,...M.sitti}:{...KLA,...(k==='eigene'?M.eigene:{}),satz:k};for(const x in R)delete R[x];Object.assign(R,n,{ziel:z})}
+const ENDE={sieger:'Beim ersten Sieger beenden',rang:'Rangfolge ausspielen'},zielAus=t=>{const v=+String(t).replace(/[.\s]/g,'');return Number.isInteger(v)&&v>=100&&v<=1e6?v:0};
+const seg=(k,o,w)=>`<div class="seg" data-k="${k}">${o.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(v)===String(w)}">${l}</button>`).join('')}</div>`;
+const regelHtml=R=>`<h2>Regeln</h2>${seg('satz',Object.entries(SATZ).map(([k,[t]])=>[k,t]),satz(R))}<p class="small dim" style="margin:8px 6px 0">${SATZ[satz(R)][2]}</p><h2>Zielwert</h2><input class="zahl" data-ziel inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Zielwert" value="${fmt(R.ziel)}"><p class="fehl" data-zf role="alert"></p>${seg('ziel',[5000,10000,15000].map(v=>[v,fmt(v)]),R.ziel)}${R.v===2?`<h2>Rechteck</h2>${seg('rechteck',[[1,'An'],[0,'Aus']],R.rechteck)}<p class="small dim" style="margin:8px 6px 0">Drei Zweierpaare in einem Wurf zählen 500 Punkte.</p><h2>Spielende</h2>${seg('ende',Object.entries(ENDE),R.ende)}<p class="small dim" style="margin:8px 6px 0">${R.ende==='rang'?'Nach dem ersten Sieger geht es weiter, bis alle Plätze feststehen.':'Sobald jemand den Zielwert erreicht, ist Schluss.'}</p>`:R.satz==='eigene'?HR.map(([k,t,e,o])=>k==='paare'&&R.n===5?'':`<h2>${t}</h2>${seg(k,o,R[k])}${e?`<p class="small dim" style="margin:8px 6px 0">${e}</p>`:''}`).join(''):''}`;
+/* Regelfelder bedienen: setze(k,v) speichert, dann wird neu gezeichnet. Das Zahlenfeld speichert beim Tippen und zeichnet erst beim Verlassen neu */
+function regelTipp(e,R,setze){const b=e.target.closest('[data-k] button');if(!b)return false;const k=b.parentNode.dataset.k,v=['ende','gleiche'].includes(k)?b.dataset.v:+b.dataset.v;if(k==='satz'){if(b.dataset.v!==satz(R)){satzWechsel(R,b.dataset.v);setze(true)}return true}if(k in R){R[k]=v;setze(true);return true}return false}
+function regelZahl(e,R,setze){if(!e.target.matches?.('[data-ziel]'))return;const v=zielAus(e.target.value),f=e.target.parentNode.querySelector('[data-zf]');f.textContent=v?'':'Zahl zwischen 100 und 1.000.000 eingeben';if(v){R.ziel=v;druck(e.target.parentNode.querySelector('[data-k=ziel]'),v);setze(false)}}
+function hilfeK(R){const m=gruppeK(2,4,R),z=[['Jede 1','100'],['Jede 5','50'],['Drei 1er','1.000'],['Drei andere gleiche','Augenzahl × 100'],['Vier 2er',m===null?'200, der vierte zählt nicht':fmt(m)]];
  if(R.strasse)z.push([R.n===6?'Straße 1 bis 6':'Straße 1 bis 5 oder 2 bis 6',fmt(R.strasse)]);if(R.paare&&R.n===6)z.push(['Drei Paare',fmt(R.paare)]);
- return `<table class="tab">${z.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><p>Nach jedem Wurf mindestens einen zählenden Würfel herauslegen. Dann sichern oder mit dem Rest weiterwürfeln. Zählt in einem Wurf nichts, sind die Punkte dieses Zuges weg.</p><p>Drei gleiche und Straße gelten nur, wenn sie in einem Wurf fallen. Haben alle Würfel gezählt, geht es mit allen weiter.</p>`}
-
-const regelHtml=R=>HR.map(([k,t,e,o])=>`<div class="regel" ${k==='paare'&&R.n===5?'hidden':''}><b>${t}</b><p>${e}</p><div class="seg" data-k="${k}">${o.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===R[k]}">${l}</button>`).join('')}</div></div>`).join('');
+ return `<table class="tab">${z.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><p>Nach jedem Wurf mindestens einen zählenden Würfel herauslegen. Dann sichern oder mit dem Rest weiterwürfeln. Zählt in einem Wurf nichts, sind die Punkte dieses Zuges weg.</p><p>Drei gleiche${R.strasse?' und Straße':''} gelten nur, wenn sie in einem Wurf fallen. Haben alle Würfel gezählt, ${R.pflicht?'musst':'darfst'} du mit allen weitermachen.</p>`}
+function hilfe(R){if(R.v===3)return hilfeK(R);const z=[['Jede 1','100'],['Jede 5','50'],['Drei 1er','1.000'],['Drei andere gleiche','Augenzahl × 100'],['Jeder weitere gleiche','verdoppelt'],['Straße 1 bis 6','2.000'],['Pyramide, z. B. 444 22 6','1.000']];if(R.rechteck)z.push(['Rechteck, z. B. 22 33 66','500']);
+ return `<table class="tab">${z.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><p>Drei gleiche, Straße, Pyramide und Rechteck zählen nur, wenn sie in einem Wurf fallen. Eine Pyramide ist ein Trio, ein Duo und ein einzelner Würfel.</p>
+ <p><b>Dein Zug:</b> höchstens 3 Würfe. Nach jedem Wurf mindestens einen zählenden Würfel herauslegen, dann sichern oder weiterwürfeln. Haben alle 6 gezählt, darfst du mit allen weitermachen und hast wieder 3 Würfe.</p>
+ <p><b>Sichern:</b> ab 350 Punkten. Der Nächste darf deine gesicherten Punkte und die übrigen Würfel übernehmen, du behältst deine Punkte. Mit übernommenen Punkten reicht jeder zählende Würfel zum Sichern. Oder er verwirft sie und beginnt mit 6 Würfeln bei 0.</p>
+ <p><b>Minus 1.000</b> kostet jede Niete mit 6 Würfeln und jeder dritte vergebliche Versuch hintereinander. Vergeblich heißt: Der Zug endet ohne Sichern. Der Punktestand darf unter 0 fallen.</p>`}
 /* ===== Startseite ===== */
 function show(s){S.scr=s;for(const i of['start','spiel','ende','verlauf','online'])$(i).hidden=i!==s;$('fx').innerHTML='';$('blitz').hidden=true;save();archiv();wach();scrollTo(0,0);({start,spiel,ende,verlauf,online})[s]()}
-function start(){const R=S.R;buehne();druck($('art'),S.art);druck($('ziel'),R.ziel);druck($('n'),R.n);$('add').disabled=S.P.length>7;
+function start(){const R=S.R;buehne();druck($('art'),S.art);$('add').disabled=S.P.length>7;
  $('pls').innerHTML=S.P.map((p,i)=>`<div class="pl"><button class="farbe" data-c="${i}" aria-label="Farbe wählen, jetzt ${farbe(p.col).n}">${figur(p.col)}</button><input id="name${i}" data-i="${i}" maxlength="16" autocomplete="off" aria-label="Name Spieler ${i+1}" placeholder="Spieler ${i+1}" value="${esc(p.name)}"><button class="x" data-x="${i}" aria-label="Spieler entfernen" ${S.P.length<3?'hidden':''}>×</button><button class="griff" data-g="${i}" aria-label="${esc(nm(p,i))} verschieben, Platz ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8H19M5 12H19M5 16H19"/></svg></button></div>`).join('');
- $('regeln').innerHTML=regelHtml(R);
- const g=HR.filter(([k])=>R[k]!==STD[k]&&!(k==='paare'&&R.n===5)).length;$('hrz').textContent=g?`(${g} geändert)`:'(Standard)';$('std').disabled=!g;$('hilfe').innerHTML=hilfe(R);
+ $('regeln').innerHTML=regelHtml(R);$('hilfe').innerHTML=hilfe(R);
  $('fort').hidden=!S.G||jetzt().ende;save()}
 
 /* ===== Spiel ===== */
 const jetzt=()=>stand(S.G.Z,S.G.P.length,S.G.R);
-/* Alles, was die Anzeige über den angefangenen Zug wissen muss */
-function lage(){const G=S.G,R=G.R,ok=darf(),li=!ok&&LIVE&&LIVE.id===G.id&&LIVE.n===G.Z.length?LIVE:null,T=ok?G.T:li?li.T:zugNeu(),st=jetzt(),app=G.art==='wuerfeln',pt=!app&&(ok?S.eing==='punkte':li?li.pt:true),vor=zug(T.w,R);
- let a=app?T.h.map(i=>T.r[i]):T.a,w=pt?null:wert(a,R),z=w?zug([...T.w,a],R):vor,p=pt?T.k.reduce((x,y)=>x+y,0):z.p;
- const tot=app&&T.r&&!zaehlende(T.r,R).length,fertig=pt?p>0:!!w,sp=fertig?sperre(p,st.drin[st.dran],!pt&&z.offen,!pt&&z.voll,R):'';
- return{ok,G,R,T,st,app,pt,vor,a,w,z,p,tot,fertig,sp}}
+/* Alles, was die Anzeige über den angefangenen Zug wissen muss. ub = übernommene Punkte {p,w}, p = Punkte dieses Zuges, ges = was beim Sichern gebucht wird */
+function lage(){const G=S.G,R=G.R,ok=darf(),st=jetzt(),li=!ok&&LIVE&&LIVE.id===G.id&&LIVE.n===st.z?LIVE:null,T=ok?G.T:li?li.T:zugNeu(),app=G.art==='wuerfeln',pt=!app&&(ok?S.eing==='punkte':li?li.pt:true);
+ const ub=st.start&&!T.n?st.start:null,w0=ub?.w||R.n,vor=zug(T.w,R,w0),a=app?T.h.map(i=>T.r[i]):T.a,w=pt?null:wert(a,R),z=w?zug([...T.w,a],R,w0):vor,p=pt?T.k.reduce((x,y)=>x+y,0):z.p;
+ const zl=app&&T.r?zaehlende(T.r,R):[],tot=app&&!!T.r&&!zl.length,fertig=pt?p>0:!!w,kann=!!w&&(z.voll||z.wn<WUERFE);
+ let aus=false;if(zl.length){const b=zug([...T.w,zl.map(i=>T.r[i])],R,w0);aus=!ub&&!b.voll&&b.wn>=WUERFE&&b.p<MIN}
+ return{ok,G,R,T,st,app,pt,ub,w0,vor,a,w,z,p,ges:(ub?.p||0)+p,zl,tot,aus,fertig,kann,sp:R.v===3?sperreK(p,st.drin[st.dran],!pt&&z.offen,!pt&&z.voll,R):!ub&&p<MIN?`Sichern erst ab ${MIN} Punkten`:'',
+ /* Niete mit Sonderwertung: Sitti = mit 6 Würfeln, eigene Regeln = im ersten Wurf, wenn dafür etwas eingestellt ist */
+ nx:R.v===3?!!R.leer&&!T.w.length:(app&&T.r?T.r.length:vor.frei)===6}}
+const KA={'':'keine Karte',g:'gelbe Karte',r:'rote Karte'},karte=i=>{const p=S.G.P[i],k=p.ka||'';return`<button class="karte ${k}" data-ka="${i}" aria-label="${esc(nm(p,i))}: ${KA[k]}, antippen zum Ändern"><i></i></button>`};
+const warnung=(st,i)=>st.fertig.includes(i)?`<small>Platz ${stelle(st,i)}</small>`:st.f[i]?`<small class="${st.f[i]>1?'warn':''}">${st.f[i]}× vergeblich</small>`:'';
 let rollt=false,ruhe=0; /* ruhe: bis dahin zählt kein Tippen, damit ein Doppeltipp nicht gleich den nächsten Zug auslöst */
-function spiel(){const L=lage(),{ok,G,R,T,st,app,pt,vor,a,w,z,p,tot,fertig,sp}=L,n=st.dran,P=G.P[n];tonKnopf();
- $('titel').textContent=st.letzte?'Letzte Runde':'Runde '+st.runde;$('unter').textContent=st.letzte?`${fmt(st.max)} sind zu schlagen`:G.on?`bis ${fmt(R.ziel)}, ${G.P.filter(p=>da(p.pid)).length} von ${G.P.length} verbunden`:`bis ${fmt(R.ziel)}, ${R.n} Würfel`;
- $('undo').hidden=app||G.on&&!!G.Z.length&&!meinZug(G.Z.length-1);$('undo').disabled=!G.Z.length;$('undo').style.opacity=G.Z.length?1:.4;
+function spiel(){const L=lage(),{ok,G,R,T,st,app,pt,ub,vor,a,w,z,p,ges,zl,tot,aus,fertig,kann,sp}=L,n=st.dran,P=G.P[n],le=G.Z.at(-1);tonKnopf();
+ $('titel').textContent=st.letzte?'Letzte Runde':'Runde '+st.runde;$('unter').textContent=st.letzte?`${fmt(st.max)} sind zu schlagen`:`bis ${fmt(R.ziel)}`+(st.fertig.length?`, ${st.fertig.length} im Ziel`:G.on?`, ${G.P.filter(p=>da(p.pid)).length} von ${G.P.length} verbunden`:'');
+ $('undo').hidden=!!le&&!meiner(wessen(le));$('undo').disabled=!le;$('undo').style.opacity=le?1:.4;
  let feld='';
- if(app)feld=T.r?`<div class="feld" style="--n:${R.n}">${T.r.map((f,i)=>{const an=T.h.includes(i),ok=zaehlende(T.r,R).includes(i);return`<button data-w="${i}" class="${an?'an':ok?'':'tot'} ${rollt?'roll':''}" style="--t:${450+i*90}ms;--rx:${i%2?70:-70}px;--rr:${i%2?340:-300}deg" ${ok?'':'disabled'} aria-pressed="${an}" aria-label="${FN[f]}">${wf(f)}</button>`}).join('')}</div>`:`<div class="feld" style="--n:${R.n}">${Array(vor.frei).fill('<div></div>').join('')}</div>`;
+ if(app)feld=T.r?`<div class="feld" style="--n:${R.n}">${T.r.map((f,i)=>{const an=T.h.includes(i),ok=zl.includes(i);return`<button data-w="${i}" class="${an?'an':ok?'':'tot'} ${rollt?'roll':''}" style="--t:${450+i*90}ms;--rx:${i%2?70:-70}px;--rr:${i%2?340:-300}deg" ${ok?'':'disabled'} aria-pressed="${an}" aria-label="${FN[f]}">${wf(f)}</button>`}).join('')}</div>`:`<div class="feld" style="--n:${R.n}">${Array(vor.frei).fill('<div></div>').join('')}</div>`;
  else if(!pt)feld=`<div class="feld" style="--n:${R.n}">${Array.from({length:vor.frei},(_,i)=>i<a.length?`<button data-w="${i}" class="${w?'an':''}" aria-label="${FN[a[i]]} entfernen">${wf(a[i])}</button>`:'<div></div>').join('')}</div>`;
  const weg=!pt&&T.w.length?`<div class="weg">${T.w.map(x=>`<span>${x.map(f=>`<i>${wf(f)}</i>`).join('')}<em>${fmt(wert(x,R).p)}</em></span>`).join('')}</div>`:'';
- const text=pt?(T.k.length>1?T.k.join(' + '):'Dieser Zug'):'Dieser Zug';
- $('dran').innerHTML=`<div class="dran ${ok?'':'nurschau'}"><div class="rahmen"></div><div class="ic">${figur(P.col)}</div><div><b>${esc(nm(P,n))}</b><span class="small dim">${st.pkt[n]<R.ziel?'noch '+fmt(R.ziel-st.pkt[n]):'Ziel erreicht'}</span></div><div class="num">${fmt(st.pkt[n])}</div>${weg}${feld}<div class="zugz"><span class="dim">${text}</span><span class="num ${p?'':'null'}">${plus(p)}</span></div></div>`;
- if(letzterDran===G.Z.length)$('dran').querySelector('.rahmen').style.animation='none';letzterDran=G.Z.length;
- $('zeilen').innerHTML=G.P.map((_,i)=>(n+1+i)%G.P.length).slice(0,-1).map(i=>`<div class="zeile"><u style="width:${Math.max(0,Math.min(100,100*st.pkt[i]/R.ziel))}%;background:${farbe(G.P[i].col).c[0]}"></u><div class="ic">${figur(G.P[i].col)}</div><b>${esc(nm(G.P[i],i))}${G.on?G.P[i].pid===ICH?'<small>du</small>':da(G.P[i].pid)?'':'<small>nicht verbunden</small>':''}</b><span class="num">${fmt(st.pkt[i])}</span></div>`).join('');
+ /* Übernahme: Vorgabe ist übernehmen, bis zum ersten Wurf umschaltbar */
+ const wahl=ok&&st.start&&!T.w.length&&!T.r?`<button class="btn null0" data-null="1">${ub?'Mit 6 Würfeln bei 0 beginnen':`Doch ${fmt(st.start.p)} Punkte übernehmen`}</button>`:'';
+ const kasten=(t,v,k='',u='')=>`<div class="${k}">${t}<span class="num">${v}</span>${u?`<small>${u}</small>`:''}</div>`;
+ $('dran').innerHTML=`<div class="dran ${ok?'':'nurschau'}"><div class="rahmen"></div><div class="ic">${figur(P.col)}</div><button class="kopfz" data-sp="${n}"><b>${esc(nm(P,n))}</b><small>${st.pkt[n]<R.ziel?'noch '+fmt(R.ziel-st.pkt[n]):'Ziel erreicht'}</small>${warnung(st,n)}</button>${karte(n)}<button class="pz" data-sp="${n}" aria-label="Punktestand ${fmt(st.pkt[n])}, antippen zum Ändern"><small>Punktestand</small><span class="num">${fmt(st.pkt[n])}</span></button>${weg}${feld}<div class="werte">${ub?kasten('Übernommen',fmt(ub.p),'',ub.w?`${ub.w} Würfel`:''):''}${kasten('Dieser Zug',plus(p),(p?'':'null ')+(ub?'':'jetzt'),pt&&T.k.length>1?T.k.join(' + '):'')}${ub?kasten('Zusammen',fmt(ges),'jetzt'+(p?'':' null')):''}</div>${wahl}</div>`;
+ if(letzterDran===st.z)$('dran').querySelector('.rahmen').style.animation='none';letzterDran=st.z;
+ $('zeilen').className=G.P.length>(innerHeight<760?3:4)?'viele':'';
+ $('zeilen').innerHTML=G.P.map((_,i)=>(n+1+i)%G.P.length).slice(0,-1).map(i=>`<div class="zeile"><u style="width:${Math.max(0,Math.min(100,100*st.pkt[i]/R.ziel))}%;background:${farbe(G.P[i].col).c[0]}"></u><div class="ic">${figur(G.P[i].col)}</div><button class="zn" data-sp="${i}"><b>${esc(nm(G.P[i],i))}</b>${G.on&&!da(G.P[i].pid)?'<small>nicht verbunden</small>':warnung(st,i)||(G.on&&G.P[i].pid===ICH?'<small>du</small>':'')}</button>${karte(i)}<button class="pz num" data-sp="${i}" aria-label="${fmt(st.pkt[i])} Punkte, antippen zum Ändern">${fmt(st.pkt[i])}</button></div>`).join('');
  /* Eingabe unten */
- $('eing').hidden=app||!ok;druck($('eing'),S.eing);$('tasten').hidden=app||!ok;$('tasten').className='tasten '+(pt?'t5':'t6');
- if(!app)$('tasten').innerHTML=pt?[50,100,200,300,400,500,600,1000,2000].map(v=>`<button data-v="${v}"><b>${v}</b></button>`).join('')+`<button data-v="z" aria-label="Letzte Eingabe löschen" ${T.k.length?'':'disabled'}><b>↶</b></button>`
+ $('eing').hidden=app||!ok;druck($('eing'),S.eing);$('tasten').hidden=app||!ok;$('tasten').className='tasten '+(pt?'t4':'t6');
+ if(!app)$('tasten').innerHTML=pt?[50,100,350,500,1000,2000].map(v=>`<button data-v="${v}"><b>${fmt(v)}</b></button>`).join('')+`<button data-v="frei" class="klein"><b>Andere</b></button><button data-v="z" aria-label="Letzte Eingabe löschen" ${T.k.length?'':'disabled'}><b>↶</b></button>`
   :[1,2,3,4,5,6].map(f=>`<button data-v="${f}" aria-label="${FN[f]}" ${a.length<vor.frei?'':'disabled'}>${wf(f)}</button>`).join('');
- const rest=z.frei,weiter=`Weiterwürfeln mit ${rest}`;let N='',g='',go,akt;
+ const weiter=`Weiterwürfeln mit ${z.frei}`,sichern=`${fmt(ges)} sichern`,drei=st.f[n]>1,K=R.v===3,nxW=plus(K?R.leer:STRAFE),wz=K?'':`Wurf ${vor.wn+1} von ${WUERFE}`;let N='',g='',go,akt='';
  if(app){
-  if(!T.r){go=T.w.length?`${vor.frei} Würfel werfen`:'Würfeln';akt='wurf';g=vor.voll?'Alle Würfel haben gezählt, alle wieder dabei':''}
-  else if(tot){go='Nichts dabei, weiter';akt='nichts';g=T.w.length?`${fmt(vor.p)} Punkte sind weg`:'Kein Würfel zählt'}
-  else{const alle=zaehlende(T.r,R).length===T.h.length;N=`<button class="btn" data-n="alle">${alle?'Auswahl löschen':'Alle zählenden'}</button>`;
-   if(fertig&&!sp){N+=`<button class="btn" data-n="weiter">${weiter}</button>`;go=`${fmt(p)} sichern`;akt='sichern'}else{go=weiter;akt=fertig?'weiter':'';if(!fertig)go='Würfel antippen'}
-   g=sp||(T.h.length&&!w?'Diese Würfel zählen so nicht':T.h.length?'':'Welche Würfel legst du heraus?')}
- }else{N='<button class="btn" data-n="nichts">Nichts dabei</button>';
-  if(!pt)N+=`<button class="btn" data-n="weiter" ${fertig?'':'disabled'}>${fertig?weiter:'Weiterwürfeln'}</button>`;
-  go=p?`${fmt(p)} sichern`:'Sichern';akt=fertig&&!sp?'sichern':'';
-  g=sp||(pt?(R.beleg&&R.pflicht?'Zwei eurer Hausregeln prüft die App nur bei „Würfel“':R.beleg||R.pflicht?`„${R.beleg?'Dreier bestätigen':'Weiter ist Pflicht'}“ prüft die App nur bei „Würfel“`:p?'':'Punkte des ganzen Zuges eintippen'):a.length&&!w?'Diese Würfel zählen so nicht':a.length?(z.voll?'Alle Würfel haben gezählt':''):T.w.length?'Was hat der nächste Wurf gebracht?':'Herausgelegte Würfel antippen')}
- if(!ok){const weg=!da(P.pid),n2=esc(nm(P,n));akt='';g=weg?`${nm(P,n)} ist nicht verbunden`:`${nm(P,n)} ist dran`;N=weg?`<button class="btn" data-n="neuverb">Neu verbinden</button>${leiter()===ICH?`<button class="btn" data-n="vertreten">Für ${n2} spielen</button>`:''}`:''}
+  if(!T.r){go=ub||T.w.length?`${vor.frei} Würfel werfen`:'Würfeln';akt='wurf'}
+  else if(tot){const s=L.nx||drei;go=L.nx?`${K?'Nichts im ersten Wurf':'Niete mit 6 Würfeln'}, ${nxW}`:drei?'Dritte Niete, −1.000':'Niete, weiter';akt='nichts';g=s?'Kein Würfel zählt':ges?`${fmt(ges)} Punkte sind weg`:'Kein Würfel zählt'}
+  else if(aus){go=drei?'Zug vorbei, −1.000':'Zug vorbei, weiter';akt='verloren';g=`Dritter Wurf und keine ${MIN} Punkte`}
+  else{N=`<button class="btn" data-n="alle">${zl.length===T.h.length?'Auswahl löschen':'Alle zählenden'}</button>`;
+   if(fertig&&!sp){if(kann)N+=`<button class="btn" data-n="weiter">${weiter}</button>`;go=sichern;akt='sichern'}else if(fertig&&kann){go=weiter;akt='weiter'}else go=fertig?'Mehr Würfel antippen':'Würfel antippen';
+   g=T.h.length&&!w?'Diese Würfel zählen so nicht':fertig&&z.voll&&!sp?'Alle Würfel haben gezählt, du darfst mit allen weitermachen':[fertig&&sp,wz].filter(Boolean).join(', ')}
+ }else{const klar=!pt&&(!ub||ub.w||T.w.length),s6=klar&&L.nx;
+  N=klar?`<button class="btn" data-n="${s6?'nichts6':'nichts'}">Niete${s6?' '+nxW:drei?' −1.000':''}</button>`:K?`<button class="btn" data-n="nichts">Niete</button>${R.leer?`<button class="btn" data-n="nichts6">Im 1. Wurf ${nxW}</button>`:''}`:`<button class="btn" data-n="nichts">Niete${drei?' −1.000':''}</button><button class="btn" data-n="nichts6">Niete mit 6 −1.000</button>`;
+  if(!pt)N+=`<button class="btn" data-n="weiter" ${kann?'':'disabled'}>${kann?weiter:'Weiterwürfeln'}</button>`;
+  go=fertig?sichern:'Sichern';akt=fertig&&!sp?'sichern':'';
+  g=pt?(p&&sp?sp:p?'':'Punkte des Zuges eintippen'):a.length&&!w?'Diese Würfel zählen so nicht':z.voll&&fertig&&!sp?'Alle Würfel haben gezählt, du darfst mit allen weitermachen':[fertig&&sp,wz].filter(Boolean).join(', ')}
+ if(!ok){const fort=!da(P.pid),n2=esc(nm(P,n));akt='';g=fort?`${nm(P,n)} ist nicht verbunden`:`${nm(P,n)} ist dran`;N=fort?`<button class="btn" data-n="neuverb">Neu verbinden</button>${leiter()===ICH?`<button class="btn" data-n="vertreten">Für ${n2} spielen</button>`:''}`:''}
  $('go').hidden=!ok;$('neben').innerHTML=N;$('neben').hidden=!N;$('go').textContent=go;$('go').dataset.akt=akt;$('go').disabled=!akt;$('grund').textContent=g;
  $('sm').style.paddingBottom=$('pad').offsetHeight+16+'px';rollt=false;save();if(G.on)sendeLive()}
 let letzterDran=-1,blitzZ=0;
-function blitz(name,text,gut){const b=$('blitz');b.hidden=true;b.className=gut?'gut':'aus';b.innerHTML=`<div>${esc(name)}</div><div class="num">${text}</div>`;void b.offsetWidth;b.hidden=false;clearTimeout(blitzZ);blitzZ=setTimeout(()=>b.hidden=true,1150)}
-function buchen(e){if(!darf()||jetzt().ende)return;ruhe=Date.now()+500;const G=S.G,vor=jetzt(),n=vor.dran;G.Z.push(e);G.T=zugNeu();VERTR='';if(G.on)geaendert();const st=jetzt(),d=e.x?(e.l?G.R.leer:0):e.p;
- if(st.ende){$('blitz').hidden=true;snd('sieg');return show('ende')}snd(e.x&&d<=0?'nix':'runde');blitz(nm(G.P[n],n),e.x&&!d?'Nichts':plus(d),!e.x||d>0);spiel();scrollTo(0,0)}
-const wurf=()=>{const T=S.G.T,n=zug(T.w,S.G.R).frei,b=new Uint8Array(1),z=()=>{do crypto.getRandomValues(b);while(b[0]>251);return b[0]%6+1};T.r=Array.from({length:n},z);T.h=[];rollt=true;ruhe=Date.now()+600;snd('roll');spiel()};
-function tun(k){if(k==='neuverb')return verbinden(S.G.on);if(k==='vertreten'){VERTR=S.G.id+S.G.Z.length;S.G.T=LIVE&&LIVE.n===S.G.Z.length?LIVE.T:zugNeu();return spiel()}if(!darf()||Date.now()<ruhe)return;const L=lage(),{T,R,G}=L;
- if(k==='wurf')return wurf();
- if(k==='sichern'){if(L.fertig&&!L.sp)buchen({p:L.p});return}
- if(k==='weiter'){if(!L.w)return;T.w.push([...L.a]);T.a=[];T.r=null;T.h=[];if(L.app)return wurf();snd('plop');return spiel()}
- if(k==='alle'){const z=zaehlende(T.r,R);T.h=z.length===T.h.length?[]:z;snd('plop');return spiel()}
- if(k==='nichts'){if(L.app)return buchen({x:1,l:T.w.length?0:1});
-  if(L.pt&&R.leer&&!T.k.length)return frage('Nichts dabei',`Beim ersten Wurf gibt es ${plus(R.leer)}.`,[['Schon im ersten Wurf',()=>buchen({x:1,l:1})],['Erst später im Zug',()=>buchen({x:1,l:0})],['Abbrechen']]);
-  buchen({x:1,l:+(L.pt?!T.k.length:!T.w.length&&!T.a.length)})}}
+function blitz(name,text,gut,unten=''){const b=$('blitz');b.hidden=true;b.className=gut?'gut':'aus';b.innerHTML=`<div>${esc(name)}</div><div class="num">${text}</div>${unten?`<div class="grundz">${unten}</div>`:''}`;void b.offsetWidth;b.hidden=false;clearTimeout(blitzZ);blitzZ=setTimeout(()=>b.hidden=true,1150)}
+/* Ergebnis des letzten Zuges kurz groß zeigen */
+function melden(vor,st){if(st.ende){$('blitz').hidden=true;return snd('sieg')}const i=st.lz,l=st.log[i].at(-1),ziel=st.fertig.includes(i)&&!vor.fertig.includes(i);snd(ziel?'sieg':l.x?'nix':'runde');
+ blitz(nm(S.G.P[i],i),ziel?`Platz ${stelle(st,i)}`:l.d?plus(l.d):'Niete',!l.x||l.d>0,l.l?(S.G.R.v===3?'Nichts im ersten Wurf':'Niete mit 6 Würfeln'):l.drei?'Dritter vergeblicher Versuch':l.x&&S.G.R.v===2?`${st.f[i]}. vergeblicher Versuch`:'')}
+function buchen(e){const vor=jetzt();if(!darf()||vor.ende)return;ruhe=Date.now()+500;const G=S.G;G.Z.push({...e,j:vor.dran});G.T=zugNeu();VERTR='';if(G.on)geaendert();const st=jetzt();show(st.ende?'ende':'spiel');melden(vor,st)}
+const wurf=()=>{const L=lage(),T=L.T,b=new Uint8Array(1),z=()=>{do crypto.getRandomValues(b);while(b[0]>251);return b[0]%6+1};T.r=Array.from({length:L.vor.frei},z);T.h=[];rollt=true;ruhe=Date.now()+600;snd('roll');spiel()};
+function tun(k){if(k==='neuverb')return verbinden(S.G.on);if(k==='vertreten'){const z=jetzt().z;VERTR=S.G.id+z;S.G.T=LIVE&&LIVE.n===z?LIVE.T:zugNeu();return spiel()}if(!darf()||Date.now()<ruhe)return;const L=lage(),{T,R}=L;
+ if(k==='wurf'){if(!T.r)wurf();return}
+ if(k==='sichern'){if(L.fertig&&!L.sp)buchen({p:L.ges,w:L.pt?0:L.z.frei});return}
+ if(k==='weiter'){if(!L.kann)return;T.w.push([...L.a]);T.a=[];T.r=null;T.h=[];if(L.app)return wurf();snd('plop');return spiel()}
+ if(k==='alle'){T.h=L.zl.length===T.h.length?[]:L.zl;snd('plop');return spiel()}
+ if(L.app){if(k==='nichts'&&L.tot)buchen({x:1,l:L.nx?1:0});if(k==='verloren'&&L.aus)buchen({x:1,l:0});return}
+ if(k==='nichts')buchen({x:1,l:0});if(k==='nichts6')buchen({x:1,l:1})}
 $('go').onclick=()=>tun($('go').dataset.akt);
 $('neben').onclick=e=>{const b=e.target.closest('button');if(b)tun(b.dataset.n)};
-$('tasten').onclick=e=>{const b=e.target.closest('button');if(!b||!darf())return;const T=S.G.T,v=b.dataset.v;if(S.eing==='punkte'){if(v==='z')T.k.pop();else T.k.push(+v)}else T.a.push(+v);snd('plop');spiel()};
-$('dran').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||!darf())return;const G=S.G,T=G.T,i=+b.dataset.w;
+$('tasten').onclick=e=>{const b=e.target.closest('button');if(!b||!darf()||Date.now()<ruhe)return;const T=S.G.T,v=b.dataset.v;if(S.eing==='punkte'){if(v==='frei')return freieZahl();if(v==='z')T.k.pop();else T.k.push(+v)}else T.a.push(+v);snd('plop');spiel()};
+$('dran').onclick=e=>{if(spielerTipp(e))return;const n=e.target.closest('[data-null]');if(n&&darf()&&Date.now()>=ruhe){const T=S.G.T,k=T.k;S.G.T={...zugNeu(),k,n:T.n?0:1};snd('plop');return spiel()}
+ const b=e.target.closest('[data-w]');if(!b||!darf())return;const G=S.G,T=G.T,i=+b.dataset.w;
  if(G.art==='zaehlen')T.a.splice(i,1);
  else if(T.h.includes(i)){const f=T.r[i];T.h=f===1||f===5?T.h.filter(x=>x!==i):T.h.filter(x=>T.r[x]!==f);if(!wert(T.h.map(x=>T.r[x]),G.R))T.h=T.h.filter(x=>[1,5].includes(T.r[x]))}
  else{const f=T.r[i],ok=zaehlende(T.r,G.R),gl=ok.filter(x=>T.r[x]===f);T.h=[...new Set([...T.h,...(f===1||f===5?[i]:gl.length>2?gl:ok)])].sort((x,y)=>x-y)}
  snd('plop');spiel()};
-$('eing').onclick=e=>{const v=e.target.dataset.v;if(!v||v===S.eing)return;const T=S.G.T,um=()=>{S.eing=v;S.G.T=zugNeu();spiel()};
- if(T.k.length||T.a.length||T.w.length)frage('Eingabe wechseln?','Die Punkte dieses Zuges musst du dann neu eingeben.',[['Wechseln',um],['Abbrechen']]);else um()};
+$('zeilen').onclick=e=>void spielerTipp(e);
+$('eing').onclick=e=>{const v=e.target.dataset.v;if(v&&v!==S.eing){S.eing=v;spiel()}}; /* beide Eingaben bleiben erhalten, es zählt die sichtbare */
 
 /* ===== Dialoge, Ende ===== */
-function dialog(h,f,oben){$('dlg').innerHTML=h;$('dlg').className=oben?'oben':'';$('dlg').onclick=e=>{if(e.target===$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('dlg').close();return}const b=e.target.closest('button');if(b)f(b)};if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function dialog(h,f,oben){$('dlg').innerHTML=h;$('dlg').className=oben?'oben':'';$('dlg').onclick=e=>{if(e.target===$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('dlg').close();return}const b=e.target.closest('button');if(b)f(b,e)};$('dlg').oninput=null;$('dlg').onkeydown=null;const zu=!$('dlg').open;if(!$('dlg').open)$('dlg').showModal();if(zu&&document.activeElement?.matches('[data-ziel]'))document.activeElement.blur();$('dlg').scrollTop=0}
 function frage(t,x,K){dialog(`<h2>${t}</h2><p class="dim">${x}</p>${K.map(([l],i)=>`<button class="btn" data-i="${i}">${l}</button>`).join('')}`,b=>{$('dlg').close();K[b.dataset.i][1]?.()})}
 /* Tabelle aller Züge. aend = Züge antippbar */
-function tabelle(P,st,aend){const m=Math.max(0,...st.log.map(l=>l.length));return m?`<div class="blatt"><table><tr><th></th>${P.map((p,i)=>`<th>${esc(nm(p,i))}</th>`).join('')}</tr>${Array.from({length:m},(_,r)=>`<tr><td class="dim">${r+1}</td>${st.log.map((l,i)=>{if(!l[r])return'<td></td>';const t=`${fmt(l[r].s)}<small>${l[r].x&&!l[r].d?'nichts':plus(l[r].d)}</small>`;return`<td>${aend&&meinZug(r*P.length+i)?`<button data-z="${r*P.length+i}" aria-label="${esc(nm(P[i],i))}, Runde ${r+1} ändern">${t}</button>`:t}</td>`}).join('')}</tr>`).join('')}</table></div>`:'<p class="dim">Noch keine Züge.</p>'}
-function blatt(){const G=S.G,an=G.art==='zaehlen'&&G.Z.length>0;dialog(`<h2>Alle Züge</h2>${an?`<p class="small dim">${G.on&&leiter()!==ICH?'Tippe auf einen eigenen Zug, um ihn zu ändern.':'Tippe auf einen Zug, um ihn zu ändern.'}</p>`:''}${tabelle(G.P,jetzt(),an)}<button class="btn">Schließen</button>`,b=>b.dataset.z?korrektur(+b.dataset.z):$('dlg').close())}
-/* Einen früheren Zug ändern. Der Stand wird aus der Liste neu berechnet */
-function korrektur(z){const G=S.G,R=G.R,N=G.P.length,i=z%N,e=G.Z[z],n=esc(nm(G.P[i],i)),drin=G.Z.some((x,k)=>k<z&&k%N===i&&!x.x);
- dialog(`<h2>${n}, Runde ${1+Math.floor(z/N)}</h2><p class="dim">Bisher: ${e.x?(e.l&&R.leer?plus(R.leer)+' im ersten Wurf':'nichts'):fmt(e.p)+' Punkte'}</p><input id="kw" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Neue Punkte" placeholder="Neue Punkte" value="${e.x?'':e.p}"><p class="fehl" id="kf" role="alert"></p><button class="btn" data-k="p">Punkte übernehmen</button>${R.leer?`<button class="btn" data-k="l">Nichts im ersten Wurf (${plus(R.leer)})</button>`:''}<button class="btn" data-k="x">Nichts dabei</button><button class="btn" data-k="a">Abbrechen</button>`,b=>{const k=b.dataset.k;if(k==='a')return blatt();
-  let neu={x:1,l:k==='l'?1:0};if(k==='p'){const t=$('kw').value.trim().replace(/[.\s]/g,''),v=/^\d+$/.test(t)?+t:NaN;const f=!(v>0)?'Bitte eine Zahl eingeben':v%50?'Punkte gehen nur in Fünfzigern':sperre(v,drin,false,false,R);if(f){$('kf').textContent=f;return}neu={p:v}}
-  const Z=[...G.Z];Z[z]=neu;const st=stand(Z,N,R),weg=Z.length-st.zuege,fertig=()=>{const da=S.scr;if(G!==S.G)return $('dlg').close();G.Z=Z.slice(0,st.zuege);if(weg||st.ende)G.T=zugNeu();if(G.on)geaendert();snd('plop');$('dlg').close();show(st.ende?'ende':'spiel');if(!st.ende&&da==='spiel')blatt()};
-  weg?frage('Spiel endet dann früher',`Mit dieser Änderung ist das Spiel schon in Runde ${Math.ceil(st.zuege/N)} zu Ende. ${weg===1?'Ein späterer Zug wird':weg+' spätere Züge werden'} gelöscht.`,[['Trotzdem ändern',fertig],['Abbrechen',blatt]]):fertig()},true)}
+function tabelle(P,st,aend){const m=Math.max(0,...st.log.map(l=>l.length)),v=st.vorab?.some(Boolean),art=l=>[l.x?(l.d?plus(l.d):'Niete'):plus(l.d),l.k&&`${plus(l.k)} von Hand`].filter(Boolean).join('<br>');
+ return m||v?`<div class="blatt"><table><tr><th></th>${P.map((p,i)=>`<th>${esc(nm(p,i))}</th>`).join('')}</tr>${v?`<tr><td class="dim">0</td>${st.vorab.map(d=>`<td>${d?`${fmt(d)}<small>von Hand</small>`:''}</td>`).join('')}</tr>`:''}${Array.from({length:m},(_,r)=>`<tr><td class="dim">${r+1}</td>${st.log.map((l,i)=>{if(!l[r])return'<td></td>';const t=`${fmt(l[r].s)}<small>${art(l[r])}</small>`;return`<td>${aend&&meiner(i)?`<button data-z="${l[r].z}" aria-label="${esc(nm(P[i],i))}, Runde ${r+1} ändern">${t}</button>`:t}</td>`}).join('')}</tr>`).join('')}</table></div>`:'<p class="dim">Noch keine Züge.</p>'}
+function blatt(){const G=S.G,st=jetzt(),an=st.z>0&&G.P.some((_,i)=>meiner(i));dialog(`<h2>Alle Züge</h2>${an?`<p class="small dim">${G.on&&leiter()!==ICH?'Tippe auf einen eigenen Zug, um ihn zu ändern.':'Tippe auf einen Zug, um ihn zu ändern.'}</p>`:''}${tabelle(G.P,st,an)}<button class="btn">Schließen</button>`,b=>b.dataset.z?korrektur(+b.dataset.z):$('dlg').close())}
+/* Gleicher Stand für den angefangenen Zug? Sonst beginnt er neu */
+const gleich=(a,b)=>a.z===b.z&&a.dran===b.dran&&a.ende===b.ende&&!!a.start===!!b.start&&a.start?.w===b.start?.w;
+/* Eingriff von Hand: f ändert Z oder P, danach stimmen Anzeige, Mitspieler und Verlauf wieder */
+function aendere(f){const G=S.G,a=jetzt();f();const b=jetzt();if(!gleich(a,b))G.T=zugNeu();if(G.on)geaendert();snd('plop');const s=b.ende?'ende':'spiel';if(S.scr===s){archiv();s==='ende'?ende(true):spiel()}else show(s)}
+/* Tipp auf Karte oder Punktestand eines Spielers */
+function spielerTipp(e){const k=e.target.closest('[data-ka]'),s=e.target.closest('[data-sp]');if(k){const p=S.G.P[+k.dataset.ka];aendere(()=>p.ka={g:'r',r:''}[p.ka]??'g');return true}if(s){spielerBlatt(+s.dataset.sp);return true}return false}
+const zahlAus=t=>{t=String(t).trim().replace(/[.\s]/g,'').replace('−','-');return/^-?\d{1,7}$/.test(t)?+t:NaN};
+/* Punktestand, vergebliche Versuche und Karte eines Spielers jederzeit von Hand ändern */
+function spielerBlatt(i){const G=S.G,st=jetzt(),p=G.P[i],da=meiner(i);let f=st.f[i],k=p.ka||'';const segK=()=>`<div class="kw">${['','g','r'].map(v=>`<button data-c="${v}" aria-pressed="${v===k}">${v?`<span class="karte ${v}"><i></i></span>${v==='g'?'Gelb':'Rot'}`:'Keine'}</button>`).join('')}</div>`;
+ dialog(`<h2>${esc(nm(p,i))}</h2><h3>Karte</h3><div id="sk">${segK()}</div>${da?`<h3>Punktestand</h3><p class="dim small">Jetzt ${fmt(st.pkt[i])}. Neuen Stand eintippen oder mit den Tasten ändern.</p><input id="kw" class="zahl" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Neuer Punktestand" value="${st.pkt[i]}"><div class="chips">${[-1000,-100,-50,50,100,350,500,1000,2000].map(v=>`<button data-p="${v}">${plus(v)}</button>`).join('')}<button data-p="0" aria-label="Vorzeichen wechseln">+/−</button></div><p class="fehl" id="kf" role="alert"></p>${G.R.v===2?`<h3>Vergebliche Versuche</h3><div id="sf">${seg('f',[[0,'0'],[1,'1'],[2,'2']],f)}</div>`:''}`:'<p class="dim small" style="margin-top:12px">Punkte kann online nur der Host ändern, bei echten Würfeln auch jeder seine eigenen.</p>'}<button class="btn go" data-k="ok">Übernehmen</button><button class="btn" data-k="a">Abbrechen</button>`,b=>{
+  if(b.dataset.c!==undefined){k=b.dataset.c;$('sk').innerHTML=segK();return}
+  if(b.dataset.p!==undefined){const v=zahlAus($('kw').value)||0;$('kw').value=b.dataset.p==='0'?-v:v+ +b.dataset.p;$('kf').textContent='';return}
+  if(b.parentNode.dataset?.k==='f'){f=+b.dataset.v;druck(b.parentNode,f);return}
+  if(b.dataset.k==='a'||G!==S.G&&S.G?.id!==G.id)return $('dlg').close();
+  const jz=jetzt();let d=0;if(da){const v=zahlAus($('kw').value);if(isNaN(v)){$('kf').textContent='Bitte eine Zahl eingeben';return}d=v===st.pkt[i]?0:v-jz.pkt[i]}
+  $('dlg').close();if(!d&&(!da||f===st.f[i])&&k===(p.ka||''))return;
+  aendere(()=>{const X=S.G;X.P[i].ka=k;if(d)X.Z.push({i,d});if(da&&f!==st.f[i])X.Z.push({i,f})})},true)}
+/* Freie Punktzahl für den laufenden Zug */
+function freieZahl(){const u=lage().ub?.p||0;dialog(`<h2>Punkte eingeben</h2>${u?`<p class="dim small">Nur die neuen Punkte, die übernommenen ${fmt(u)} kommen dazu.</p>`:''}<input id="kw" class="zahl" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Punkte" placeholder="Punkte"><p class="fehl" id="kf" role="alert"></p><button class="btn go" data-k="s">Sichern</button><button class="btn" data-k="d">Nur dazuzählen</button><button class="btn" data-k="a">Abbrechen</button>`,b=>{
+  if(b.dataset.k==='a'||!darf())return $('dlg').close();const v=zahlAus($('kw').value);if(!(v>0)||v%50){$('kf').textContent=v>0?'Würfelpunkte gehen nur in Fünfzigern':'Bitte eine Zahl eingeben';return}
+  S.G.T.k.push(v);const L=lage();if(b.dataset.k==='s'&&L.sp){S.G.T.k.pop();$('kf').textContent=L.sp;return}$('dlg').close();if(b.dataset.k==='s'){ruhe=0;return tun('sichern')}snd('plop');spiel()},true);
+ $('dlg').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dlg').querySelector('[data-k=s]').click()}};$('kw').focus()}
+/* Einen früheren Zug ändern. Der Stand wird aus der Liste neu berechnet, Mindestpunkte gelten hier nicht */
+function korrektur(z){const G=S.G,nl=G.R.v===3?'Nichts im ersten Wurf':'Niete mit 6 Würfeln',N=G.P.length,e=G.Z[z],i=e.j,n=esc(nm(G.P[i],i)),l=jetzt().log[i],r=l.findIndex(x=>x.z===z);
+ dialog(`<h2>${n}, Runde ${r+1}</h2><p class="dim">Bisher: ${e.x?(e.l?nl:'Niete')+(l[r].d?', '+plus(l[r].d):''):fmt(e.p)+' Punkte'}. ${G.R.v===2?'Übernommene Punkte zählen mit.':''}</p><input id="kw" class="zahl" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Neue Punkte" placeholder="Neue Punkte" value="${e.x?'':e.p}"><p class="fehl" id="kf" role="alert"></p><button class="btn" data-k="p">Punkte übernehmen</button><button class="btn" data-k="x">Niete</button>${G.R.v===2||G.R.leer?`<button class="btn" data-k="l">${nl} (${plus(G.R.v===3?G.R.leer:STRAFE)})</button>`:''}<button class="btn" data-k="a">Abbrechen</button>`,b=>{const k=b.dataset.k;if(k==='a')return blatt();
+  let neu={x:1,l:k==='l'?1:0,j:i};if(k==='p'){const v=zahlAus($('kw').value);if(!(v>0)){$('kf').textContent='Bitte eine Zahl über 0 eingeben';return}neu={p:v,w:e.w||0,j:i}}
+  const Z=[...G.Z];Z[z]=neu;const st=stand(Z,N,G.R),weg=Z.length-st.zuege,fertig=()=>{$('dlg').close();if(G!==S.G)return;const war=S.scr;aendere(()=>G.Z=Z.slice(0,st.zuege));if(!st.ende&&war==='spiel')blatt()};
+  weg?frage('Spiel endet dann früher',`Mit dieser Änderung ist das Spiel schon vorher zu Ende. ${weg===1?'Ein späterer Eintrag wird':weg+' spätere Einträge werden'} gelöscht.`,[['Trotzdem ändern',fertig],['Abbrechen',blatt]]):fertig()},true)}
 
 /* ===== Verlauf und Statistik ===== */
 const wann=t=>new Date(t).toLocaleString('de-DE',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const und=N=>N.length>1?N.slice(0,-1).join(', ')+' und '+N.at(-1):N[0];
-const platz=st=>st.pkt.map((_,i)=>i).sort((a,b)=>st.pkt[b]-st.pkt[a]);
 function verlauf(){druck($('vT'),VT);$('vU').textContent=(A.length===1?'1 beendetes Spiel':`${fmt(A.length)} beendete Spiele`)+(voll?', Speicher voll':A.length>MAXS-100?`, höchstens ${fmt(MAXS)}`:'');$('vD').hidden=!A.length;const L=$('vL');
  if(!A.length)return void(L.innerHTML='<p class="leer">Noch keine beendeten Spiele. Sobald jemand gewinnt, steht das Spiel hier.</p>');
  if(VT==='spiele')return void(L.innerHTML=(voll||A.length>MAXS-100?`<p class="leer">${voll?'Der Speicher ist voll. Neue Spiele bleiben nur, bis du die App schließt. Sichere den Verlauf und lösche dann alte Spiele.':`Ab ${fmt(MAXS)} Spielen fallen die ältesten weg. Sichere sie vorher als Datei.`}</p>`:'')+A.slice(0,mehr).map(g=>{const st=stand(g.Z,g.P.length,g.R),w=st.sieger.map(i=>g.P[i].name);return`<button class="vs" data-id="${esc(g.id)}"><b>${esc(und(w))} ${w.length>1?'gewinnen':'gewinnt'}</b><span>${platz(st).map(i=>esc(g.P[i].name)+' '+fmt(st.pkt[i])).join(', ')}</span><span>${wann(g.t)}</span></button>`}).join('')+(A.length>mehr?`<button class="btn" data-m="1" style="width:100%;margin-top:12px">Weitere Spiele zeigen (${fmt(A.length-mehr)})</button>`:''));
- const Q=statistik(A);L.innerHTML=Q.map(m=>`<div class="st"><header><div class="ic">${figur(m.col)}</div><div><b>${esc(m.name)}</b><span>${m.siege===1?'1 Sieg':m.siege+' Siege'} in ${m.spiele===1?'1 Spiel':m.spiele+' Spielen'}</span></div></header><dl><div><dt>Bester Zug</dt><dd>${fmt(m.best)}</dd></div><div><dt>Schnitt je Zug</dt><dd>${fmt(m.schnitt)}</dd></div><div><dt>Nullrunden</dt><dd>${fmt(m.nichts)} von ${fmt(m.zuege)}</dd></div><div><dt>Höchster Endstand</dt><dd>${fmt(m.hoch)}</dd></div></dl></div>`).join('')||'<p class="leer">Für die Statistik braucht ihr Namen. Tragt sie auf der Startseite ein.</p>'}
+ const Q=statistik(A);L.innerHTML=Q.map(m=>`<div class="st"><header><div class="ic">${figur(m.col)}</div><div><b>${esc(m.name)}</b><span>${m.siege===1?'1 Sieg':m.siege+' Siege'} in ${m.spiele===1?'1 Spiel':m.spiele+' Spielen'}</span></div></header><dl><div><dt>Bester Zug</dt><dd>${fmt(m.best)}</dd></div><div><dt>Schnitt je Zug</dt><dd>${fmt(m.schnitt)}</dd></div><div><dt>Nieten</dt><dd>${fmt(m.nichts)} von ${fmt(m.zuege)}</dd></div><div><dt>Höchster Endstand</dt><dd>${fmt(m.hoch)}</dd></div></dl></div>`).join('')||'<p class="leer">Für die Statistik braucht ihr Namen. Tragt sie auf der Startseite ein.</p>'}
 let vZ='start';const zumVerlauf=()=>{vZ=S.scr;mehr=50;show('verlauf')};
 $('zv').onclick=$('zv2').onclick=zumVerlauf;$('vX').onclick=()=>show(vZ==='ende'&&S.G&&jetzt().ende?'ende':'start');
 $('vT').onclick=e=>{if(e.target.dataset.v){VT=e.target.dataset.v;verlauf()}};
 $('vL').onclick=e=>{if(e.target.closest('[data-m]')){mehr+=100;return verlauf()}const b=e.target.closest('[data-id]'),g=b&&A.find(a=>a.id===b.dataset.id);if(!g)return;const st=stand(g.Z,g.P.length,g.R);
- dialog(`<h2>${wann(g.t)}</h2><p class="small dim">bis ${fmt(g.R.ziel)}, ${g.R.n} Würfel, ${g.art==='wuerfeln'?'in der App gewürfelt':'echte Würfel'}</p>${tabelle(g.P,st)}<button class="btn" data-l="1">Dieses Spiel löschen</button><button class="btn">Schließen</button>`,q=>{$('dlg').close();if(q.dataset.l)frage('Spiel löschen?','Es verschwindet aus Verlauf und Statistik.',[['Löschen',()=>{weg([g.id]);verlauf()}],['Abbrechen']])})};
+ dialog(`<h2>${wann(g.t)}</h2><p class="small dim">bis ${fmt(g.R.ziel)}, ${g.art==='wuerfeln'?'in der App gewürfelt':'echte Würfel'}${g.R.v===3?', '+SATZ[g.R.satz][1]+(g.R.n===5?', 5 Würfel':''):g.R.v===2?', Sitti-Regeln'+(g.R.ende==='rang'?', Rangfolge ausgespielt':'')+(g.R.rechteck?'':', ohne Rechteck'):', alte Regeln'}</p>${tabelle(g.P,st)}<button class="btn" data-l="1">Dieses Spiel löschen</button><button class="btn">Schließen</button>`,q=>{$('dlg').close();if(q.dataset.l)frage('Spiel löschen?','Es verschwindet aus Verlauf und Statistik.',[['Löschen',()=>{weg([g.id]);verlauf()}],['Abbrechen']])})};
 /* Ist das gelöschte Spiel noch das letzte offene, wird es ganz geschlossen, sonst käme es wieder in den Verlauf */
 const weg=I=>{if(S.G&&I.includes(S.G.id)){if(S.G.on){trennen();S.N=null}S.G=null;vZ='start';save()}const X=new Set(I);A=A.filter(a=>!X.has(a.id));sichereA()};
 /* ===== Sichern: Datei mit allen Spielen, Wiederherstellen ergänzt nur, was fehlt ===== */
@@ -582,16 +695,22 @@ async function datei(name,text,typ){try{
 }catch(e){if(e?.name!=='AbortError'&&e?.code!=='declined')melde('Speichern hat nicht geklappt','Versuch es noch einmal oder öffne die App in einem anderen Browser.')}}
 /* Tabelle für Excel: eine Zeile je Spieler und Spiel. Namen, die wie eine Formel anfangen, werden entschärft */
 function tabelleCsv(){const c=v=>{v=String(v);if(/^[=+\-@\t]/.test(v)&&!/^-?\d+$/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const Z=[['Datum','Uhrzeit','Spiel','Platz','Spieler','Punkte','Züge','Nullrunden','Bester Zug','Ziel','Würfel','Gewürfelt']];
- for(const g of A){const st=stand(g.Z,g.P.length,g.R),d=new Date(g.t),r=platz(st);for(const i of r){const l=st.log[i];Z.push([d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),g.id,1+r.findIndex(j=>st.pkt[j]===st.pkt[i]),g.P[i].name,st.pkt[i],l.length,l.filter(x=>x.x).length,Math.max(0,...l.filter(x=>!x.x).map(x=>x.d)),g.R.ziel,g.R.n,g.art==='wuerfeln'?'in der App':'echte Würfel'])}}
+ const Z=[['Datum','Uhrzeit','Spiel','Platz','Spieler','Punkte','Züge','Nieten','Bester Zug','Ziel','Würfel','Gewürfelt']];
+ for(const g of A){const st=stand(g.Z,g.P.length,g.R),d=new Date(g.t),r=platz(st);for(const i of r){const l=st.log[i];Z.push([d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),g.id,stelle(st,i),g.P[i].name,st.pkt[i],l.length,l.filter(x=>x.x).length,Math.max(0,...l.filter(x=>!x.x).map(x=>x.d)),g.R.ziel,g.R.n,g.art==='wuerfeln'?'in der App':'echte Würfel'])}}
  return'\ufeff'+Z.map(z=>z.map(c).join(';')).join('\r\n')}
 /* Fremde Datei: jedes Spiel streng prüfen, nur bekannte Felder übernehmen. null = unbrauchbar */
-function pruefeR(r){try{const R={...STD};for(const[k,,,o]of HR){if(!(k in r))continue;if(!o.some(([v])=>v===r[k]))return null;R[k]=r[k]}
+const ALTR={gleiche:['doppelt','plus','fest','aus'],strasse:[0,1000,1500,2000,3000],paare:[0,1000,1500],einstieg:[0,350,500,1000],min:[0,300,350,500],beleg:[0,1],pflicht:[0,1],leer:[0,-1000,1000],ende:['runde','sofort']};
+function pruefeR(r){try{if(r.v===3){if(zielAus(r.ziel)!==r.ziel)return null;if(r.satz==='klassisch')return{...KLA,ziel:r.ziel};if(r.satz!=='eigene'||![5,6].includes(r.n)||Object.keys(ALTR).some(k=>!ALTR[k].includes(r[k])))return null;const R={...KLA,satz:'eigene',n:r.n,ziel:r.ziel};for(const k in ALTR)R[k]=r[k];return R}
+ if(r.v===2)return zielAus(r.ziel)===r.ziel&&[0,1].includes(r.rechteck)&&Object.keys(ENDE).includes(r.ende)?{...STD,ziel:r.ziel,rechteck:r.rechteck,ende:r.ende}:null;
+ const R={gleiche:'doppelt',strasse:2000,paare:0,einstieg:0,min:0,pflicht:0,beleg:0,leer:0,ende:'runde'};for(const k in ALTR)if(k in r){if(!ALTR[k].includes(r[k]))return null;R[k]=r[k]}
  if(![5,6].includes(r.n)||![5000,10000,15000].includes(r.ziel))return null;R.n=r.n;R.ziel=r.ziel;return R}catch{return null}}
-function pruefe(g,offen){try{const R=pruefeR(g.R),ganz=Number.isInteger;if(!R||!/^[a-z0-9]{4,40}$/.test(g.id)||!Number.isFinite(g.t)||g.t<0||g.t>Date.now()+864e5)return null;
- if(!Array.isArray(g.P)||g.P.length<2||g.P.length>8||!Array.isArray(g.Z)||g.Z.length>5000||!g.Z.every(v=>ganz(v)&&v>=-1&&v<1e6))return null;
- const P=g.P.map(p=>{if(typeof p.name!=='string'||!p.name.trim())throw 0;return{name:p.name.trim().slice(0,16),col:farbe(p.col).id,...(p.o?{o:1}:{})}});
- const n=lang({id:g.id,t:g.t,art:g.art==='wuerfeln'?'wuerfeln':'zaehlen',R,Z:g.Z,P}),st=stand(n.Z,P.length,R);return(offen||st.ende)&&st.zuege===n.Z.length?n:null}catch{return null}}
+/* Einträge der Zugliste prüfen und nur bekannte Felder übernehmen */
+function pruefeZ(Z,N,R){const g=Number.isInteger;if(!R.v)return Z.every(v=>g(v)&&v>=-1&&v<1e6)?Z:null;
+ const X=Z.map(e=>{if(g(e)){const j=e<0?(-e-1)%10:e%10,w=Math.floor(e/10)%10;return j<N&&(e<0?e>-20:e>=100&&e<1e9&&w<7)?e:null}if(!e||!g(e.i)||e.i<0||e.i>=N)return null;return e.f!==undefined?[0,1,2].includes(e.f)?{i:e.i,f:e.f}:null:g(e.d)&&e.d&&Math.abs(e.d)<1e8?{i:e.i,d:e.d}:null});return X.includes(null)?null:X}
+function pruefe(g,offen){try{const R=pruefeR(g.R);if(!R||!/^[a-z0-9]{4,40}$/.test(g.id)||!Number.isFinite(g.t)||g.t<0||g.t>Date.now()+864e5)return null;
+ if(!Array.isArray(g.P)||g.P.length<2||g.P.length>8||!Array.isArray(g.Z)||g.Z.length>5000)return null;const Z=pruefeZ(g.Z,g.P.length,R);if(!Z)return null;
+ const P=g.P.map(p=>{if(typeof p.name!=='string'||!p.name.trim())throw 0;return{name:p.name.trim().slice(0,16),col:farbe(p.col).id,...(p.o?{o:1}:{}),...(offen&&['g','r'].includes(p.ka)?{ka:p.ka}:{})}});
+ const n=lang({id:g.id,t:g.t,art:g.art==='wuerfeln'?'wuerfeln':'zaehlen',R,Z,P}),st=stand(n.Z,P.length,R);return(offen||st.ende)&&st.zuege===n.Z.length?n:null}catch{return null}}
 function einlesen(text){let d;try{d=JSON.parse(text)}catch{}if(d?.app!=='zehntausitti'||!Array.isArray(d.spiele))return melde('Das ist keine Sicherung','Wähle eine Datei, die mit „Sicherung speichern“ entstanden ist.');
  const alt=A,da=new Set(A.map(a=>a.id));let neu=[],schon=0,kaputt=0;for(const g of d.spiele){const n=pruefe(g);if(!n)kaputt++;else if(da.has(n.id))schon++;else{da.add(n.id);neu.push(n)}}
  const alle=[...A,...neu].sort((a,b)=>b.t-a.t),raus=Math.max(0,alle.length-MAXS);A=alle.slice(0,MAXS);
@@ -604,10 +723,12 @@ $('vS').onclick=()=>dialog(`<h2>Sichern</h2><p class="dim small">Die Sicherung e
 $('vF').onchange=async()=>{const f=$('vF').files[0];if(!f)return;if(f.size>2e7)return melde('Datei zu groß','Das ist keine Sicherung dieser App.');try{einlesen(await f.text())}catch{melde('Datei nicht lesbar','Versuch es noch einmal.')}};
 $('vD').onclick=()=>frage('Ganzen Verlauf löschen?','Alle beendeten Spiele und die Statistik werden entfernt. Willst du sie behalten, sichere sie vorher als Datei.',[['Alles löschen',()=>{weg(A.map(a=>a.id));verlauf()}],['Abbrechen']]);
 function ende(still){const lt=!S.G.on||leiter()===ICH,G=S.G,st=jetzt(),w=st.sieger,N=w.map(i=>nm(G.P[i],i)),r=platz(st);$('rev').textContent=lt?`Bei der Revanche fängt ${nm(G.P[1],1)} an.`:`${G.P.find(p=>p.pid===leiter())?.name||'Der Host'} kann eine Revanche starten.`;
- $('zT').textContent=und(N)+(N.length>1?' gewinnen':' gewinnt');$('zI').innerHTML=figur(G.P[w[0]].col);$('undo2').hidden=G.art==='wuerfeln'||!meinZug(G.Z.length-1);$('nochmal').hidden=!lt;$('zurLobby').hidden=!G.on||!lt;
- $('zR').innerHTML=r.map(i=>`<div class="rang"><span class="num">${1+r.findIndex(j=>st.pkt[j]===st.pkt[i])}.</span><div class="ic">${figur(G.P[i].col)}</div><b>${esc(nm(G.P[i],i))}</b><span class="num">${fmt(st.pkt[i])}</span></div>`).join('');
+ $('zT').textContent=und(N)+(N.length>1?' gewinnen':' gewinnt');$('zI').innerHTML=figur(G.P[w[0]].col);$('undo2').hidden=!meiner(wessen(G.Z.at(-1)));$('nochmal').hidden=!lt;$('zurLobby').hidden=!G.on||!lt;
+ $('zR').innerHTML=r.map(i=>`<div class="rang"><span class="num">${stelle(st,i)}.</span><div class="ic">${figur(G.P[i].col)}</div><b>${esc(nm(G.P[i],i))}</b>${karte(i)}<button class="num" data-sp="${i}" aria-label="${esc(nm(G.P[i],i))}, ${fmt(st.pkt[i])} Punkte ändern">${fmt(st.pkt[i])}</button></div>`).join('');
  if(!still&&!RM.matches)$('fx').innerHTML=Array.from({length:32},(_,i)=>`<i style="left:${i*37%100}%;background:${farbe(G.P[i%G.P.length].col).c[0]};--x:${i*53%80-40}px;--r:${i*97%720-360}deg;animation-delay:${600+i*71%900}ms"></i>`).join('')}
-function zurueck(){const G=S.G;if(!G.Z.length)return;const e=G.Z.at(-1),i=(G.Z.length-1)%G.P.length;frage('Letzten Zug zurücknehmen?',`${esc(nm(G.P[i],i))}: ${e.x?'nichts':fmt(e.p)+' Punkte'}. Danach ist dieser Spieler wieder dran.`,[['Zurücknehmen',()=>{if(G!==S.G||G.Z.at(-1)!==e)return;G.Z.pop();G.T=zugNeu();if(G.on)geaendert();show('spiel')}],['Abbrechen']])}
+/* Letzten Eintrag zurücknehmen, ohne Rückfrage. Gesicherte Punkte stehen danach wieder in der Eingabe. Nur in der App gewürfelte Züge fragen nach, der Wurf wäre weg */
+function zurueck(){const G=S.G,e=G.Z.at(-1);if(!e||!meiner(wessen(e)))return;const los=()=>{if(G!==S.G||G.Z.at(-1)!==e)return;if(e.i!==undefined)return aendere(()=>G.Z.pop());G.Z.pop();const T=G.T=zugNeu(),st=jetzt();if(!e.x&&G.art==='zaehlen'){const u=st.start?.p||0,mit=u&&e.p>u;T.n=u&&!mit?1:0;T.k=[mit?e.p-u:e.p];S.eing='punkte'}if(G.on)geaendert();snd('plop');show('spiel')};
+ e.i===undefined&&G.art==='wuerfeln'?frage('Letzten Zug zurücknehmen?',`${esc(nm(G.P[e.j],e.j))} würfelt dann neu.`,[['Zurücknehmen',los],['Abbrechen']]):los()}
 function beginn(P,R,art){if(V)trennen();S.N=null;S.G={id:spielId(),P:P.map((p,i)=>({...p,name:nm(p,i),...(p.o||!p.name.trim()?{o:1}:{})})),R:{...R},art,Z:[],T:zugNeu()};letzterDran=-1;snd('runde');show('spiel')}
 
 $('pls').oninput=e=>{S.P[e.target.dataset.i].name=e.target.value;save()};
@@ -624,22 +745,20 @@ $('pls').addEventListener('keydown',e=>{const b=e.target.closest('.griff'),d={Ar
 $('misch').onclick=()=>{for(let i=S.P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.P[i],S.P[j]]=[S.P[j],S.P[i]]}snd('roll');start()};
 $('add').onclick=()=>{S.P.push({name:'',col:CO.find(c=>!S.P.some(p=>p.col===c.id)).id});start()};
 $('art').onclick=e=>{const b=e.target.closest('button');if(b){const alt=tischArt();S.art=b.dataset.v;start();if(tischArt()!==alt){snd('plop');UE.wechsel(tischArt())}}};
-for(const k of['n','ziel'])$(k).onclick=e=>{if(e.target.dataset.v){S.R[k]=+e.target.dataset.v;start()}};
-$('regeln').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentNode.dataset.k,o=HR.find(h=>h[0]===k)[3];S.R[k]=o.find(([v])=>String(v)===b.dataset.v)[0];start()};
-$('std').onclick=()=>{S.R={...STD,n:S.R.n,ziel:S.R.ziel};start()};
+$('regeln').onclick=e=>regelTipp(e,S.R,start);$('regeln').oninput=e=>regelZahl(e,S.R,save);$('regeln').onchange=e=>{if(e.target.matches('[data-ziel]'))start()};
 $('los').onclick=()=>{const g=()=>beginn(S.P,S.R,S.art);S.G&&S.G.Z.length&&!jetzt().ende?frage('Neues Spiel starten?','Das laufende Spiel wird dabei gelöscht.',[['Neues Spiel starten',g],['Abbrechen']]):g()};
 $('fort').onclick=()=>{if(S.G.on){if(S.N?.code!==S.G.on)S.N={code:S.G.on,host:S.G.P[0].pid,v:1,by:ICH,phase:'spiel',lob:null};verbinden(S.G.on)}show('spiel')};
 $('nochmal').onclick=()=>{const G=S.G,P=[...G.P.slice(1),G.P[0]];if(!G.on)return beginn(P,G.R,G.art);const hier=P.filter(p=>da(p.pid)),fehlt=P.filter(p=>!da(p.pid));if(hier.length<2)return melde('Niemand sonst ist verbunden','Warte kurz oder lade in der Lobby neu ein.');fehlt.length?frage('Nicht alle sind verbunden',`${esc(und(fehlt.map(p=>p.name)))} ${fehlt.length>1?'fehlen':'fehlt'} gerade.`,[['Ohne sie starten'.replace('sie',fehlt.length>1?'sie':esc(fehlt[0].name)),()=>{if(G===S.G&&leiter()===ICH)onlineStart(hier,G.R,G.art)}],['Abbrechen']]):onlineStart(P,G.R,G.art)};
 $('zurLobby').onclick=()=>{const G=S.G;S.N={code:G.on,host:ICH,v:S.N.v,by:ICH,phase:'lobby',lob:{P:G.P.filter(p=>da(p.pid)).map(p=>({pid:p.pid,name:p.name,col:p.col})),R:{...G.R},art:G.art}};geaendert();show('online')};
 $('raus').onclick=()=>S.G.on?frage('Online-Spiel verlassen?','Es bleibt gespeichert. Über „Letztes Spiel fortsetzen“ kommst du zurück.',[['Verlassen',()=>{trennen();show('start')}],['Weiterspielen']]):show('start');$('menue').onclick=()=>{if(S.G.on)trennen();show('start')};
-$('undo').onclick=$('undo2').onclick=zurueck;$('blatt').onclick=$('blatt2').onclick=blatt;
+$('undo').onclick=$('undo2').onclick=zurueck;$('zR').onclick=spielerTipp;$('blatt').onclick=$('blatt2').onclick=blatt;
 $('hs').hidden=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches; /* in der installierten App unnötig */
 const WEB=location.hostname.endsWith('github.io');
 $('ds').onclick=()=>dialog(`<h2>Datenschutz</h2><div class="small"><p>Stand: 28.12.2026</p><p><b>Kurz gesagt:</b> Die App braucht kein Konto, setzt selbst keine Cookies, zeigt keine Werbung und misst nicht, was du tust. Deine Spiele bleiben auf deinem Gerät. Nur beim Online-Spiel gehen Daten an deine Mitspieler.</p>
 <h3>Wer dahintersteckt</h3><p>Zehntausitti ist ein privates Hobbyprojekt ohne Werbung und ohne Einnahmen.</p><p>Verantwortlich: Benedict Hoffmann<br>Kontakt: closeenoughdarts@gmail.com</p>
 <h3>Was auf deinem Gerät gespeichert wird</h3><p>Namen, Farben, Einstellungen, Spielstand und der Verlauf eurer beendeten Spiele liegen im Speicher deines Browsers (localStorage). Das ist nötig, damit ein Spiel nach dem Schließen weitergeht, dein Handy im Online-Spiel wiedererkannt wird und ihr Verlauf und Statistik ansehen könnt (§ 25 Abs. 2 Nr. 2 TDDDG). Dazu kommt eine zufällige Kennung für das Online-Spiel. Die Daten bleiben dort, bis du sie löschst, und werden nicht an mich übertragen. Speicherst du eine Sicherung oder Tabelle, entsteht nur eine Datei auf deinem Gerät. Wohin sie danach geht, entscheidest du.${WEB?' Damit die App auch ohne Internet startet, legt dein Browser außerdem eine Kopie der Seite ab (Cache). Sie enthält keine Daten über dich.':''}</p>
 ${WEB?'<h3>Aufruf der Seite</h3><p>Die Seite liegt bei GitHub Pages. Anbieter ist GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, in Europa auch GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande.</p><p>Beim Aufruf speichert GitHub deine IP-Adresse aus Sicherheitsgründen. Technisch werden dabei auch Zeitpunkt, abgerufene Datei, Browser und Betriebssystem übermittelt. Ich selbst habe keinen Zugriff auf diese Protokolle. Zweck ist der sichere Betrieb der Seite, Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p><p>Dabei können Daten in die USA gelangen. GitHub gibt an, nach dem EU-U.S. Data Privacy Framework zertifiziert zu sein und Standardvertragsklauseln der EU zu nutzen. Wie lange die Protokolle gespeichert werden, legt GitHub fest. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>':'<p>Diese Fassung läuft als Artefakt in Claude, einem Dienst von Anthropic.</p>'}
-<h3>Online spielen</h3><p>Das passiert nur, wenn du eine Lobby erstellst oder beitrittst. Name, Farbe, Regeln und Spielzüge gehen dann verschlüsselt direkt an die Handys deiner Mitspieler und bleiben dort im Verlauf. Ich bekomme davon nichts.</p><p>Für eine direkte Verbindung müssen die Handys ihre IP-Adressen austauschen. Mitspieler können deine IP-Adresse deshalb technisch sehen.</p><p>Damit sich die Handys finden, verbindet sich die App mit öffentlichen Vermittlungsservern des Nostr-Netzes, die Dritte betreiben, teils außerhalb der EU: ${RELAIS.map(r=>r.slice(6)).join(', ')}. Dazu kommen Server von Cloudflare und Google (STUN), die dem Handy seine eigene IP-Adresse nennen. Alle diese Server sehen deine IP-Adresse und den Zeitpunkt. Die Verbindungsdaten sind mit dem Lobby-Code verschlüsselt, Namen und Spielzüge laufen nicht über diese Server. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO, denn ohne diesen Austausch ist kein Online-Spiel möglich.</p>
+<h3>Online spielen</h3><p>Das passiert nur, wenn du eine Lobby erstellst oder beitrittst. Name, Farbe, Regeln, Karten und Spielzüge gehen dann verschlüsselt direkt an die Handys deiner Mitspieler und bleiben dort im Verlauf. Ich bekomme davon nichts.</p><p>Für eine direkte Verbindung müssen die Handys ihre IP-Adressen austauschen. Mitspieler können deine IP-Adresse deshalb technisch sehen.</p><p>Damit sich die Handys finden, verbindet sich die App mit öffentlichen Vermittlungsservern des Nostr-Netzes, die Dritte betreiben, teils außerhalb der EU: ${RELAIS.map(r=>r.slice(6)).join(', ')}. Dazu kommen Server von Cloudflare und Google (STUN), die dem Handy seine eigene IP-Adresse nennen. Alle diese Server sehen deine IP-Adresse und den Zeitpunkt. Die Verbindungsdaten sind mit dem Lobby-Code verschlüsselt, Namen und Spielzüge laufen nicht über diese Server. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und f DSGVO, denn ohne diesen Austausch ist kein Online-Spiel möglich.</p>
 <h3>Kontakt per E-Mail</h3><p>Schreibst du eine E-Mail, werden deine Angaben nur genutzt, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO), und gelöscht, sobald sie nicht mehr gebraucht werden. Das Postfach liegt bei Gmail, einem Dienst von Google.</p>
 <h3>Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 20 DSGVO). Einer Verarbeitung nach Art. 6 Abs. 1 lit. f DSGVO kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, widersprechen (Art. 21 DSGVO). Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
 <h3>Daten löschen</h3><p>Entfernt alle Spieler, Einstellungen, den Verlauf und das laufende Spiel dieser App. Einzelne Spiele löschst du unter „Verlauf und Statistik“.</p>`+`</div><button class="btn" data-l="1">Alle Daten dieser App löschen</button><button class="btn">Schließen</button>`,b=>{$('dlg').close();if(b.dataset.l)frage('Alles löschen?','Spieler, Einstellungen, Verlauf und das laufende Spiel werden entfernt.',[['Alles löschen',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith(KEY)).forEach(k=>localStorage.removeItem(k))}catch{}if(V)trennen();S=neu();A=[];ICH=zufall(12,'abcdefghijklmnopqrstuvwxyz0123456789');wr('ich',ICH);start()}],['Abbrechen']])});
@@ -655,16 +774,17 @@ let STUN=[{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.l.google.com:1
 const zufall=(n,z)=>{let t='';const b=new Uint8Array(1),m=256-256%z.length;while(t.length<n){crypto.getRandomValues(b);if(b[0]<m)t+=z[b[0]%z.length]}return t};
 const CZ='ABCDEFGHJKMNPQRSTUVWXYZ23456789',codeAus=t=>String(t).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),PID=/^[a-z0-9]{12}$/;
 let ICH=rd('ich','');if(!PID.test(ICH)){ICH=zufall(12,'abcdefghijklmnopqrstuvwxyz0123456789');wr('ich',ICH)}
-function NETZ(code,h){const r=Trystero.joinRoom({appId:'zehntausitti-1337ben',password:code,identity:'none',relayConfig:{urls:RELAIS,warnOnRelayFailure:false},rtcConfig:{iceServers:STUN}},code),a=r.makeAction('m');
+function NETZ(code,h){const r=Trystero.joinRoom({appId:'zehntausitti-regeln2',password:code,identity:'none',relayConfig:{urls:RELAIS,warnOnRelayFailure:false},rtcConfig:{iceServers:STUN}},code),a=r.makeAction('m');
  a.onMessage((d,c)=>h.msg(d,c.peerId));r.onPeerJoin(c=>h.da(c.peerId));r.onPeerLeave(c=>h.weg(c.peerId));r.onError(e=>{if(e.code==='peer-connect-failed')h.fehler()});
  return{send:(d,ziel)=>a.send(d,ziel?{target:ziel}:{}).catch(()=>{}),zu:()=>r.leave().catch(()=>{}),relais:()=>Object.values(Trystero.getRelaySockets()).filter(s=>s?.readyState===1).length}}
 let V=null,LIVE=null,VERTR='',liveAlt='',zuP=Promise.resolve(),vNr=0,sperrte=false;
 const senden=(d,z)=>V?.net?.send(d,z),da=pid=>pid===ICH||!!V&&[...V.peers.values()].includes(pid);
 const imSpiel=()=>!!S.G?.on&&S.N?.code===S.G.on&&S.N.phase==='spiel',spieler=()=>imSpiel()?S.G.P:S.N?.lob?.P||[];
 const leiter=()=>da(S.N?.host)?S.N.host:spieler().find(p=>da(p.pid))?.pid;
-const darf=()=>!S.G.on||S.G.P[jetzt().dran].pid===ICH||VERTR===S.G.id+S.G.Z.length;
-const meinZug=z=>!S.G.on||leiter()===ICH||S.G.P[z%S.G.P.length].pid===ICH;
-const hallo=()=>({t:'hallo',pid:ICH,name:S.on.name,col:S.on.col}),packG=()=>({t:'stand',v:S.N.v,by:S.N.by,host:S.N.host,g:{...kurz(S.G),T:undefined,on:undefined,t:0,P:S.G.P.map(p=>({name:p.name,col:p.col,pid:p.pid}))}}),packL=()=>({t:'lobby',v:S.N.v,by:S.N.by,host:S.N.host,...S.N.lob});
+const darf=()=>!S.G.on||S.G.P[jetzt().dran].pid===ICH||VERTR===S.G.id+jetzt().z;
+/* Wer darf Punkte von Spieler i ändern? Online der Leiter, bei echten Würfeln auch jeder seine eigenen */
+const wessen=e=>e?(e.i??e.j):0,meiner=i=>!S.G.on||leiter()===ICH||S.G.art==='zaehlen'&&S.G.P[i].pid===ICH;
+const hallo=()=>({t:'hallo',pid:ICH,name:S.on.name,col:S.on.col}),packG=()=>({t:'stand',v:S.N.v,by:S.N.by,host:S.N.host,g:{...kurz(S.G),T:undefined,on:undefined,t:0,P:S.G.P.map(p=>({name:p.name,col:p.col,pid:p.pid,ka:p.ka}))}}),packL=()=>({t:'lobby',v:S.N.v,by:S.N.by,host:S.N.host,...S.N.lob});
 const rein=d=>JSON.parse(JSON.stringify(d));
 const alles=z=>{if(S.N?.phase==='spiel'&&imSpiel())senden(rein(packG()),z);else if(S.N?.phase==='lobby'&&S.N.host===ICH)senden(rein(packL()),z)};
 /* Nach jeder eigenen Änderung aufrufen */
@@ -677,7 +797,7 @@ async function verbinden(code){trennen();const nr=++vNr,v=V={code,peers:new Map,
 function male(){if(S.scr==='online'){if(S.N)online()}else if(S.scr==='spiel'&&S.G?.on)spiel();else if(S.scr==='ende'&&S.G?.on)ende(true)}
 const gross=(a,b)=>a.v-b.v||a.n-b.n||(a.by<b.by?1:a.by>b.by?-1:0);
 function saubererZug(T,R){try{const f=a=>Array.isArray(a)&&a.length<=6&&a.every(x=>Number.isInteger(x)&&x>=1&&x<=6),n=zugNeu();
- if(!Array.isArray(T.w)||T.w.length>200||!T.w.every(x=>f(x)&&wert(x,R)))return n;n.w=T.w.map(x=>[...x]);const frei=zug(n.w,R).frei;
+ if(!Array.isArray(T.w)||T.w.length>200||!T.w.every(x=>f(x)&&wert(x,R)))return n;n.n=T.n?1:0;const u=!n.n&&jetzt().start;n.w=T.w.map(x=>[...x]);const frei=zug(n.w,R,u?.w||R.n).frei;
  if(Array.isArray(T.k)&&T.k.length<100&&T.k.every(x=>Number.isInteger(x)&&x>0&&x<1e5))n.k=[...T.k];if(f(T.a)&&T.a.length<=frei)n.a=[...T.a];
  if(T.r&&f(T.r)&&T.r.length<=frei){n.r=[...T.r];if(Array.isArray(T.h))n.h=[...new Set(T.h)].filter(i=>Number.isInteger(i)&&i>=0&&i<n.r.length)}return n}catch{return zugNeu()}}
 const pName=t=>typeof t==='string'?t.replace(/\s+/g,' ').trim().slice(0,16):'';
@@ -688,7 +808,7 @@ function empfang(d,peer){if(!d||typeof d!=='object')return;const N=S.N;if(!N)ret
   return male()}
  if(d.t==='tschuess'&&N.phase==='lobby'&&N.host===ICH&&von){V.peers.delete(peer);N.lob.P=N.lob.P.filter(p=>p.pid!==von);geaendert();return male()}
  if(d.t==='raus'||d.t==='zu'||d.t==='voll'){if(N.host&&von!==N.host||N.phase==='spiel'||N.host===ICH)return;trennen();S.N=null;show('online');return melde(d.t==='voll'?'Lobby ist voll':d.t==='zu'?'Lobby geschlossen':'Aus der Lobby entfernt',d.t==='voll'?'Es können höchstens 8 Leute mitspielen.':d.t==='zu'?'Der Host hat die Lobby geschlossen.':'Der Host hat dich entfernt.')}
- if(d.t==='live'){if(imSpiel()&&S.G.id===d.id&&S.G.Z.length===d.n&&!darf()){const T=saubererZug(d.T,S.G.R);if(T.r&&!(LIVE?.n===d.n&&LIVE.T.r&&LIVE.T.w.length===T.w.length)){rollt=true;snd('roll')}LIVE={id:d.id,n:d.n,pt:!!d.pt,T};if(S.scr==='spiel')spiel()}return}
+ if(d.t==='live'){if(imSpiel()&&S.G.id===d.id&&jetzt().z===d.n&&!darf()){const T=saubererZug(d.T,S.G.R);if(T.r&&!(LIVE?.n===d.n&&LIVE.T.r&&LIVE.T.w.length===T.w.length)){rollt=true;snd('roll')}LIVE={id:d.id,n:d.n,pt:!!d.pt,T};if(S.scr==='spiel')spiel()}return}
  if(d.t==='platz'){if(!imSpiel()||leiter()!==ICH||!von)return;const p=S.G.P[d.i];if(!p||da(p.pid)||S.G.P.some(x=>x.pid===von))return;p.pid=von;geaendert();return male()}
  if(d.t!=='lobby'&&d.t!=='stand'||!Number.isInteger(d.v)||d.v<1||d.v>1e9||!PID.test(d.host)||!PID.test(d.by))return;
  const mein={v:N.v,n:N.phase==='spiel'&&imSpiel()?S.G.Z.length:0,by:N.by||''};
@@ -698,16 +818,16 @@ function empfang(d,peer){if(!d||typeof d!=='object')return;const N=S.N;if(!N)ret
  const g=pruefe({...d.g,t:0},true);if(!g||!d.g.P.every(p=>PID.test(p.pid)))return;g.P.forEach((p,i)=>p.pid=d.g.P[i].pid);
  if(!g.P.some(p=>p.pid===ICH)){if(V.fremd&&gross({v:d.v,n:g.Z.length,by:d.by},V.fremd.r)<=0)return;V.fremd={g,r:{v:d.v,n:g.Z.length,by:d.by}};if(S.scr!=='online'){S.N={code:V.code,host:d.host,v:0,by:'',phase:'warten'};if(S.G?.on)S.G=null;return show('online')}return online()}
  if(gross({v:d.v,n:g.Z.length,by:d.by},mein)<=0){if(imSpiel()&&gross({v:d.v,n:g.Z.length,by:d.by},mein)<0)alles(peer);return}
- const alt=imSpiel()&&S.G.id===g.id?S.G:null,plus1=alt&&g.Z.length===alt.Z.length+1,T=alt&&g.Z.length===alt.Z.length?alt.T:zugNeu();
- S.G={id:g.id,P:g.P,R:g.R,art:g.art,Z:g.Z,T,on:V.code};Object.assign(N,{v:d.v,by:d.by,host:d.host,phase:'spiel',lob:null});V.fremd=null;LIVE=null;liveAlt='';VERTR='';if(S.G.Z.length===0)letzterDran=-1;
- const st=jetzt();if(!alt)snd('runde');show(st.ende?'ende':'spiel');if(st.ende){if(!alt||alt.Z.length!==g.Z.length)snd('sieg')}else if(plus1){const e=g.Z.at(-1),i=(g.Z.length-1)%g.P.length,p=e.x?(e.l?g.R.leer:0):e.p;snd(e.x&&p<=0?'nix':'runde');blitz(nm(g.P[i],i),e.x&&!p?'Nichts':plus(p),!e.x||p>0);if(darf())navigator.vibrate?.(120)}}
-function sendeLive(){if(!V||!imSpiel()||!darf())return;const d={t:'live',id:S.G.id,n:S.G.Z.length,pt:S.eing==='punkte',T:S.G.T},j=JSON.stringify(d);if(j!==liveAlt){liveAlt=j;senden(JSON.parse(j))}}
+ const alt=imSpiel()&&S.G.id===g.id?S.G:null,vs=alt&&jetzt(),neu={id:g.id,P:g.P,R:g.R,art:g.art,Z:g.Z,T:zugNeu(),on:V.code},ns=stand(g.Z,g.P.length,g.R);if(alt&&gleich(vs,ns))neu.T=alt.T;
+ S.G=neu;Object.assign(N,{v:d.v,by:d.by,host:d.host,phase:'spiel',lob:null});V.fremd=null;if(!alt||vs.z!==ns.z){LIVE=null;VERTR=''}liveAlt='';if(!ns.z)letzterDran=-1;
+ if(!alt)snd('runde');const s=ns.ende?'ende':'spiel';if(alt&&gleich(vs,ns)&&!['spiel','ende','online'].includes(S.scr))return save();if(alt&&S.scr===s&&vs.z===ns.z)return s==='ende'?ende(true):spiel();show(s);if(alt&&ns.z===vs.z+1)melden(vs,ns);if(!ns.ende&&darf()&&(!alt||ns.z!==vs.z))navigator.vibrate?.(120)}
+function sendeLive(){if(!V||!imSpiel()||!darf())return;const d={t:'live',id:S.G.id,n:jetzt().z,pt:S.eing==='punkte',T:S.G.T},j=JSON.stringify(d);if(j!==liveAlt){liveAlt=j;senden(JSON.parse(j))}}
 
 /* ----- Eingang und Lobby ----- */
 let joinCode='';
 /* Code aus einer eingefügten Nachricht holen. Zeilenumbrüche können dabei verloren gehen, deshalb zählen genau 6 Zeichen nach „Code:“ */
 const codeIn=t=>{const m=/code\W{1,4}([a-z0-9]{6})/i.exec(t)||/lobby-([a-z0-9]{6})/i.exec(t),c=m?m[1].toUpperCase():String(t).trim().length<9?codeAus(t):'';return c.length===6&&[...c].every(x=>CZ.includes(x))?c:''};
-const lobRegeln=(R,art)=>{const g=HR.filter(([k])=>R[k]!==STD[k]&&!(k==='paare'&&R.n===5)).map(([k,t,,o])=>`${t}: ${o.find(([v])=>v===R[k])?.[1]}`);return`${art==='wuerfeln'?'Gewürfelt wird in der App':'Echte Würfel, jeder trägt selbst ein'}, ${R.n} Würfel, bis ${fmt(R.ziel)}.${g.length?' Hausregeln: '+g.join(', ')+'.':' Hausregeln: Standard.'}`};
+const lobRegeln=(R,art)=>`${art==='wuerfeln'?'Gewürfelt wird in der App':'Echte Würfel, jeder trägt selbst ein'}, bis ${fmt(R.ziel)}. ${SATZ[satz(R)][1]}${R.v===2?`, Rechteck ${R.rechteck?'an':'aus'}. ${ENDE[R.ende]}`:R.satz==='eigene'?(g=>g?': '+g:'')(HR.filter(([k])=>R[k]!==KLA[k]&&!(k==='paare'&&R.n===5)).map(([k,t,,o])=>k==='n'?R.n+' Würfel':`${t} ${o.find(([v])=>v===R[k])[1]}`).join(', ')):''}.`;
 function online(){const N=S.N,E=$('onl');$('onF').hidden=true;
  if(!N){$('onU').textContent='Jeder am eigenen Handy';E.innerHTML=`<h2>Du</h2><div class="card"><div class="pl" style="grid-template-columns:52px minmax(0,1fr)"><button class="farbe" data-o="farbe" aria-label="Farbe wählen">${figur(S.on.col)}</button><input id="onN" maxlength="16" autocomplete="off" placeholder="Dein Name" aria-label="Dein Name" value="${esc(S.on.name)}"></div></div><p class="fehl" id="onE" role="alert"></p>
   <h2>Mitspielen</h2><div class="card" style="padding:14px"><input id="onC" class="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Lobby-Code" value="${esc(joinCode)}">${navigator.clipboard?.readText?'<button class="btn" data-o="holen" style="width:100%;margin-top:10px">Aus Nachricht einfügen</button>':''}<button class="btn" data-o="rein" style="width:100%;margin-top:10px">Lobby beitreten</button></div><p class="small dim" style="margin:8px 6px 0">Du kannst die ganze Einladung kopieren und einfügen, die App findet den Code darin.</p>
@@ -715,7 +835,7 @@ function online(){const N=S.N,E=$('onl');$('onF').hidden=true;
  const alt=Date.now()-(V?.seit||0),rel=V?.net?.relais()||0;
  if(N.phase!=='lobby'){$('onU').textContent='Code '+N.code;const f=V?.fremd;
   E.innerHTML=f?`<h2>Das Spiel läuft schon</h2><p class="small dim" style="margin:0 6px 12px">Du kannst den Platz von jemandem übernehmen, der nicht verbunden ist, zum Beispiel deinen eigenen nach einem Handywechsel.</p>${f.g.P.map((p,i)=>da(p.pid)?'':`<button class="btn" data-o="platz" data-i="${i}" style="width:100%;margin-bottom:8px">Als ${esc(p.name)} weiterspielen</button>`).join('')||'<p class="leer">Gerade sind alle Plätze besetzt.</p>'}`
-   :`<div class="leer"><p class="warte">Suche Lobby ${esc(N.code)} …</p><p class="small">${V?.fehler?'Die Handys finden sich, aber euer Netz lässt keine direkte Verbindung zu. Geht alle ins selbe WLAN oder wechselt zwischen WLAN und Mobilfunk.':alt>12000&&!rel?'Es ist kein Vermittlungsserver erreichbar. Prüf deine Internetverbindung.':alt>20000?'Noch nichts gefunden. Stimmt der Code, und ist die Lobby beim Host noch offen?':'Das dauert meist ein paar Sekunden.'}</p></div>`;
+   :`<div class="leer"><p class="warte">Suche Lobby ${esc(N.code)} …</p><p class="small">${V?.fehler?'Die Handys finden sich, aber euer Netz lässt keine direkte Verbindung zu. Geht alle ins selbe WLAN oder wechselt zwischen WLAN und Mobilfunk.':alt>12000&&!rel?'Es ist kein Vermittlungsserver erreichbar. Prüf deine Internetverbindung.':alt>20000?'Noch nichts gefunden. Stimmt der Code, ist die Lobby beim Host noch offen, und haben alle die neueste Fassung der App?':'Das dauert meist ein paar Sekunden.'}</p></div>`;
   E.innerHTML+='<button class="btn" data-o="verbinde" style="width:100%">Neu verbinden</button>';return}
  const h=N.host===ICH,L=N.lob;$('onU').textContent=`${L.P.length} von 8 Spielern`;
  E.innerHTML=`<div class="code"><span>Lobby-Code</span><b aria-label="${[...N.code].join(' ')}">${esc(N.code)}</b><button class="btn" data-o="einladen">Einladen</button></div><h2>Spieler</h2><div class="card">${L.P.map((p,i)=>`<div class="lp"><div class="ic">${figur(p.col)}</div><div><b>${esc(p.name)}</b><span>${[p.pid===N.host&&'Host',p.pid===ICH&&'du',!da(p.pid)&&(p.pid===N.host||h||V?.peers.size?'nicht verbunden':'')].filter(Boolean).join(', ')}</span></div>${h&&p.pid!==ICH?`<button class="x" data-o="weg" data-i="${i}" aria-label="${esc(p.name)} entfernen">×</button>`:''}</div>`).join('')}</div>
@@ -727,9 +847,9 @@ function raumAuf(code,neu){if(window.claude?.use)return melde('Online geht nur a
  S.G&&S.G.on!==code&&S.G.Z.length&&!jetzt().ende?frage('Laufendes Spiel?','Es wird gelöscht, sobald das Online-Spiel startet.',[['Trotzdem weiter',los],['Abbrechen']]):los()}
 const einladung=()=>`Spiel mit mir Zehntausitti! Code: ${S.N.code}\n\nKopier diese Nachricht und füg sie in der App unter „Online spielen“ ein.\nNoch keine App? https://1337ben.github.io/Zehntausitti/`;
 function lobbyWeg(){const h=S.N?.phase==='lobby'&&S.N.host===ICH;senden({t:h?'zu':'tschuess'});const n=V;setTimeout(()=>{if(V===n)trennen()},250);S.N=null;show('start')}
-function regelDialog(){const N=S.N;if(N?.phase!=='lobby')return;const R=N.lob.R,sg=(k,o,w)=>`<div class="seg" data-k="${k}">${o.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===w}">${l}</button>`).join('')}</div>`,y=$('dlg').scrollTop,auf=$('dlg').open,tisch=N.lob.art==='zaehlen'||auf&&!!$('echt')?.open;
- dialog(`<h2>Regeln</h2>${sg('n',[[5,'5 Würfel'],[6,'6 Würfel']],R.n)}<div style="height:8px"></div>${sg('ziel',[[5000,'5.000'],[10000,'10.000'],[15000,'15.000']],R.ziel)}${regelHtml(R)}<details id="echt" ${tisch?'open':''}><summary>Sitzt ihr am selben Tisch?</summary><p class="small dim" style="margin:0 0 8px">Dann könnt ihr mit echten Würfeln spielen und jeder trägt seine Punkte selbst ein. Die App kann das nicht prüfen, deshalb wird online sonst in der App gewürfelt.</p>${sg('art',[['wuerfeln','In der App'],['zaehlen','Echte Würfel']],N.lob.art)}</details><button class="btn">Fertig</button>`,b=>{const k=b.parentNode.dataset?.k;if(!k)return $('dlg').close();if(S.N?.phase!=='lobby')return $('dlg').close();const v=b.dataset.v;
-  if(k==='art')N.lob.art=v;else{N.lob.R[k]=k==='n'||k==='ziel'?+v:HR.find(h=>h[0]===k)[3].find(([w])=>String(w)===v)[0];S.R={...N.lob.R}}geaendert();online();regelDialog()});if(auf)$('dlg').scrollTop=y}
+function regelDialog(){const N=S.N;if(N?.phase!=='lobby')return;const y=$('dlg').scrollTop,auf=$('dlg').open,tisch=N.lob.art==='zaehlen'||auf&&!!$('echt')?.open,neu=ganz=>{S.R={...N.lob.R};geaendert();online();if(ganz)regelDialog()};
+ dialog(`${regelHtml(N.lob.R)}<details id="echt" style="margin-top:18px" ${tisch?'open':''}><summary>Sitzt ihr am selben Tisch?</summary><p class="small dim" style="margin:0 0 8px">Dann könnt ihr mit echten Würfeln spielen und jeder trägt seine Punkte selbst ein. Die App kann das nicht prüfen, deshalb wird online sonst in der App gewürfelt.</p>${seg('art',[['wuerfeln','In der App'],['zaehlen','Echte Würfel']],N.lob.art)}</details><button class="btn">Fertig</button>`,(b,e)=>{if(!b.parentNode.dataset?.k||S.N?.phase!=='lobby')return $('dlg').close();if(b.parentNode.dataset.k==='art'){N.lob.art=b.dataset.v;return neu(true)}regelTipp(e,N.lob.R,neu)});
+ $('dlg').oninput=e=>regelZahl(e,N.lob.R,neu);if(auf)$('dlg').scrollTop=y}
 function onlineStart(P,R,art){S.G={id:spielId(),P:P.map(p=>({name:p.name,col:p.col,pid:p.pid})),R:{...R},art,Z:[],T:zugNeu(),on:S.N.code};Object.assign(S.N,{phase:'spiel',lob:null});LIVE=null;liveAlt='';VERTR='';letzterDran=-1;geaendert();snd('runde');show('spiel')}
 $('onl').oninput=e=>{if(e.target.id==='onN'){S.on.name=e.target.value;save()}if(e.target.id==='onC'){const i=e.target;if(i.value.length>8)i.value=codeIn(i.value)||i.value.slice(0,8);joinCode=i.value;$('onE').textContent=''}};
 $('onl').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='onC')$('onl').querySelector('[data-o=rein]').click()};
